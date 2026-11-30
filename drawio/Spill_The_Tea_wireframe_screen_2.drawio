@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="Gt9QsAEzkiHLHqlggE5G">
+    <mxGraphModel dx="964" dy="665" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;aspect=fixed;perimeterSpacing=0;roundedPerimeter=1;glass=0;multiple=0;arcSize=5;" value="&lt;font style=&quot;font-size: 34px;&quot; face=&quot;Times New Roman&quot;&gt;&lt;b&gt;Spill The Tea&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="400" width="711.11" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-3" parent="1" style="whiteSpace=wrap;html=1;rounded=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="120" width="92" x="670" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="SLtRb5p1ILAPlalc17ih-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Times New Roman&quot;&gt;Feed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="92" x="670" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="SLtRb5p1ILAPlalc17ih-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Times New Roman&quot;&gt;Register&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="92" x="670" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="SLtRb5p1ILAPlalc17ih-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Times New Roman&quot;&gt;Login&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="92" x="670" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="SLtRb5p1ILAPlalc17ih-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Times New Roman&quot;&gt;Search&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="92" x="670" y="200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

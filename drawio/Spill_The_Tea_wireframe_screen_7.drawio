@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="Gt9QsAEzkiHLHqlggE5G">
+    <mxGraphModel dx="803" dy="554" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;aspect=fixed;perimeterSpacing=0;roundedPerimeter=1;glass=0;multiple=0;arcSize=5;" value="" vertex="1">
+          <mxGeometry height="400" width="711.11" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-3" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;rounded=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="730" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-8" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="736" y="125.5" as="sourcePoint" />
+            <mxPoint x="756" y="125.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-9" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="736" y="132" as="sourcePoint" />
+            <mxPoint x="756" y="132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_NCqT7l_B4mfJKUFeU2t-10" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="736" y="120" as="sourcePoint" />
+            <mxPoint x="756" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 35px;&quot;&gt;Display name&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="225" x="323.05" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-34" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="190" width="190" x="100" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-31" parent="10gCKaqbvqI5EDRazMAH-34" style="rounded=1;whiteSpace=wrap;html=1;perimeterSpacing=0;roundedPerimeter=1;glass=0;multiple=0;arcSize=13;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="190" width="190" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-32" parent="10gCKaqbvqI5EDRazMAH-34" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#000000;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.container_registry_image;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="170" width="170" x="10" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div&gt;&lt;font&gt;&lt;div&gt;Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi pretium tellus duis convallis tempus leo eu aenean sed diam urna tempor pulvinar vivamus fringilla lacus nec metus bibendum egestas iaculis massa nisl malesuada lacinia integer nunc&amp;nbsp;&lt;/div&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="190" x="100" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-40" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Followers 167" vertex="1">
+          <mxGeometry height="30" width="80" x="323.05" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Following 67" vertex="1">
+          <mxGeometry height="30" width="80" x="430" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-42" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="310" y="181" as="sourcePoint" />
+            <mxPoint x="710" y="181" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;perimeterSpacing=0;roundedPerimeter=1;glass=0;multiple=0;arcSize=29;" value="Posts" vertex="1">
+          <mxGeometry height="30" width="110" x="310" y="191" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-44" parent="1" style="rounded=1;whiteSpace=wrap;html=1;perimeterSpacing=0;roundedPerimeter=1;glass=0;multiple=0;arcSize=29;" value="Collections" vertex="1">
+          <mxGeometry height="30" width="130" x="430" y="191" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-45" parent="1" style="rounded=1;whiteSpace=wrap;html=1;perimeterSpacing=0;roundedPerimeter=1;glass=0;multiple=0;arcSize=29;" value="Comments" vertex="1">
+          <mxGeometry height="30" width="140" x="570" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-52" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Post" vertex="1">
+          <mxGeometry height="140" width="190" x="310" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="10gCKaqbvqI5EDRazMAH-53" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Post" vertex="1">
+          <mxGeometry height="140" width="190" x="520" y="240" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
