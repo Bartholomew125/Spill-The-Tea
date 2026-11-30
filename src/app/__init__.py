@@ -106,8 +106,7 @@ with app.app_context():
 def login_required(f):
     @wraps(f)
     def wrap(*args, **kwargs):
-        print(session)
-        if "logged_in" in session:
+        if session.get("user_id") is not None:
             return f(*args, **kwargs)
         else:
             return redirect("/login")
@@ -151,8 +150,8 @@ def feed():
     n = 5
 
     # Cookie used to track what posts have previously been displayed
-    if "posts" not in session:
-        session["posts"] = []
+    if "post_ids" not in session:
+        session["post_ids"] = []
 
     if request.method == "POST" and form.validate():
         new_posts = db.session.execute(
