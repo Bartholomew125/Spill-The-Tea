@@ -159,9 +159,13 @@ def feed():
             select(Post).order_by(func.random()).limit(n)
         ).scalars().all()
 
-        session["posts"] += new_posts
+        session["post_ids"].extend([post.id for post in new_posts])
 
-    posts = session["posts"]
+    posts = db.session.execute(
+        select(Post, User.display_name).where(Post.id.in_(session["post_ids"]))
+        .join(User, User.id == Post.user_id)
+    ).tuples().all()
+
     return render_template("feed.html", form=form, posts=posts)
 
 
