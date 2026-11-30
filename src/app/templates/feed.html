@@ -1,23 +1,18 @@
-{% extends 'base_form.html' %}
-
-{% block head %}
-<title> Feed </title>
-<link rel="stylesheet" href="/static/styles/feed.css">
-{% endblock head %}
-
-{% block body %}
-
-    {% for post in posts %}
-        <p> {{ post.title }}</p>
-        <p> {{ post.description }}</p>
-        <div class="votes">
-            <p> {{ post.upvotes }} </p>
-            <p> {{ post.downvotes }}</p>
-        </div>
-    {% endfor %}
-
-
-    <form action="" method="post">
-        {{ form.submit }}
-    </form>
-{% endblock body %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/styles/feed.css">
+    <link rel="stylesheet" href="/static/styles/nav.css">
+    <link rel="stylesheet" href="/static/styles/preview.css">
+</head>
+<body>
+    <header>
+        {% include 'navigation_menu.html' %}
+    </header>
+    <main>
+        {% for post in posts %}
+            {% include 'post_preview.html' %}
+        {% endfor %}
+    </main>
+</body>
+</html>

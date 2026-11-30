@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <a class="preview_link" href="/post/{{ post.id }}">
+        <div class="preview_post">
+            <div class="preview_image">
+
+            </div>
+            <div class="preview_content">
+                <div class="preview_header">
+                    <h2 class="preview_title">{{ post.title }}</h2>
+                    <span class="preview_creator">{{ post.creator }}</span>
+                </div>
+                <span class="preview_description">{{ post.description }}</span>
+                <div class="preview_rating">
+                    <span class="preview_upvotes">{{ post.upvotes }}</span>
+                </div>
+            </div>
+        </div>
+    </a>
+</body>
+</html>

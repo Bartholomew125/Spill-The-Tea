@@ -1,0 +1,52 @@
+@import url("vars.css");
+
+.preview_link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.preview_post {
+    display: flex;
+    margin: 1vw;
+}
+
+.preview_image {
+    box-sizing: border-box;
+    background-color: blue;
+    height: 25vw;
+    width: 25vw;
+}
+
+.preview_content {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: purple;
+    height: 25vw;
+    width: 25vw;
+    padding: 1em;
+    gap: 2em;
+}
+
+.preview_header {
+    gap: 0;
+}
+
+.preview_title {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.preview_creator {
+    font-size: 2rem;
+}
+
+.preview_description {
+    font-size: 1.5rem;
+}
+
+.preview_rating {
+    font-size: 2rem;
+    margin-top: auto;
+    margin-left: auto;
+}
