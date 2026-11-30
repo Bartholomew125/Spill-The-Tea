@@ -10,9 +10,12 @@
         {% include 'navigation_menu.html' %}
     </header>
     <main>
-        {% for post in posts %}
+        {% for post, creator in posts %}
             {% include 'post_preview.html' %}
         {% endfor %}
+        <form action="" method="post">
+            {{ form.submit }}
+        </form>
     </main>
 </body>
 </html>
