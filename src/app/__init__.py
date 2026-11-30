@@ -172,8 +172,7 @@ def feed():
 @app.route("/post", methods=["GET", "POST"])
 @login_required
 def create_post():
-    user_id = session.get("user_id")
-    assert user_id is not None
+    user_id: int = session["user_id"]
     
     form = PostForm(request.form, request.files)
     title = "Create post"
@@ -342,15 +341,3 @@ def delete_account():
             errors.append("Incorrect password")
 
     return render_template("delete_account.html", form=form, title=title, errors=errors)
-
-@app.route("/feed", methods=["GET"])
-def feed():
-    """post = {
-        "id": 2,
-        "title": "Best tea in the world",
-        "creator": "Nikolaj",
-        "description": "I made this tea. It do be very good",
-        "upvotes": 10,
-    }
-    posts = [post for i in range(20)]""" # Just some dummy data for test
-    return render_template("feed.html") # return render_template("feed.html", posts=posts)
