@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/styles/feed.css">
+    <link rel="stylesheet" href="/static/styles/nav.css">
+    <link rel="stylesheet" href="/static/styles/preview.css">
+</head>
+<body>
+    <header>
+        {% include 'navigation_menu.html' %}
+    </header>
+    <main>
+        {% for post in posts %}
+            {% include 'post_preview.html' %}
+        {% endfor %}
+    </main>
+</body>
+</html>
