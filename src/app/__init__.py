@@ -115,11 +115,20 @@ def login_required(f):
 
 @app.route("/")
 def index():
+    """
+    Renders the homepage.
+    """
     return render_template("index.html")
 
 
 @app.route("/search", methods=["GET", "POST"])
 def search():
+    """
+    Handles searching for users by display name or posts by title.
+    The search matches patterns appearing anywhere in the username or title,
+    depending on the selected search type and is performing using a query on
+    the corresponding table.
+    """
     form = SearchForm(request.form)
     res = []
     if request.method == "POST" and form.validate():
@@ -146,6 +155,12 @@ def search():
 
 @app.route("/feed", methods=["GET", "POST"])
 def feed():
+    """
+    Loads and displays randomly selected posts. Previously loaded posts are
+    tracked by storing their IDs in the user's session, allowing them to
+    remain available when loading additional posts. Initially no posts are
+    displayed.
+    """
     form = LoadFeedForm()
     n = 5
 
@@ -159,6 +174,8 @@ def feed():
             select(Post).order_by(func.random()).limit(n)
         ).scalars().all()
 
+        # Its not possible to save the posts themselves
+        # Neither efficient
         session["post_ids"].extend([post.id for post in new_posts])
 
     posts = db.session.execute(
@@ -172,6 +189,11 @@ def feed():
 @app.route("/post", methods=["GET", "POST"])
 @login_required
 def create_post():
+    """
+    Allows authenticated users to create posts with multiple images. Post information
+    and image paths are stored in the database, while the actual image files
+    are saved locally.
+    """
     user_id: int = session["user_id"]
     
     form = PostForm(request.form, request.files)
@@ -225,6 +247,11 @@ def create_post():
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    """
+    Allows visitors to create an account. Initially only an email and password
+    are required. Other information such as display name is set to
+    default values. The same email is not allowed to be reused.
+    """
     form = RegisterForm(request.form)
     title = "Create account"
     errors = []
@@ -233,6 +260,7 @@ def register():
         email = form.email.data
         password = form.password.data
 
+        # The assertion ensures pylance
         assert password is not None
         password_hash = generate_password_hash(password)
 
@@ -261,6 +289,11 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    """
+    Allows users to log in using their email and password. The corresponding
+    account is retrieved using the email, and the entered password is run
+    against the stored password hash.
+    """
     form = LoginForm(request.form)
     title = "Login"
     errors = []
@@ -292,6 +325,10 @@ def login():
 
 @app.route("/post/<id>")
 def post(id: int):
+    """
+    Retrieves and displays a specific post along with its creator's information.
+    Returns an error if the requested post does not exist.
+    """
     post = db.session.get(Post, id)
     if not post:
         return {"error": "Post not found"}, 404
@@ -303,6 +340,9 @@ def post(id: int):
 @app.route("/logout", methods=["GET", "POST"])
 @login_required
 def logout():
+    """
+    Allows users to logout by clearing their cookie sessions.
+    """
     form = LogOutForm()
     title = "Log out"
     errors = []
@@ -317,6 +357,11 @@ def logout():
 @app.route("/delete_account", methods=["GET", "POST"])
 @login_required
 def delete_account():
+    """
+    Deletes the current user's account after verifying their password to
+    ensure authenticity. Currently only the account is deleted, meaning that
+    posts and comments created using this accound are left untouched.
+    """
     user_id = session.get("user_id")
 
     form = DeleteAccForm(request.form)
