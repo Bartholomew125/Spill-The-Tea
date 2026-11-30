@@ -19,6 +19,8 @@ app = Flask(__name__)
 # Encryption
 # app.config["SECRET_KEY"] = os.environ["FLASK_SECRET_KEY"]
 
+app.config["SECRET_KEY"] = "Super Secret"
+
 # Session cookie parameters
 # app.config['SESSION_COOKIE_SECURE'] = True
 # app.config['SESSION_COOKIE_HTTPONLY'] = True
@@ -146,14 +148,21 @@ def search():
 @app.route("/feed", methods=["GET", "POST"])
 def feed():
     form = LoadFeedForm()
-
     n = 5
 
-    posts = db.session.execute(
-        # Randomly sort the posts and then pick from top
-        select(Post).order_by(func.random()).limit(n)
-    ).scalars().all()
+    # Cookie used to track what posts have previously been displayed
+    if "posts" not in session:
+        session["posts"] = []
 
+    if request.method == "POST" and form.validate():
+        new_posts = db.session.execute(
+            # Randomly sort the posts and then pick from top
+            select(Post).order_by(func.random()).limit(n)
+        ).scalars().all()
+
+        session["posts"] += new_posts
+
+    posts = session["posts"]
     return render_template("feed.html", form=form, posts=posts)
 
 
