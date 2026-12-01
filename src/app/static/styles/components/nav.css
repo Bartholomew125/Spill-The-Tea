@@ -10,6 +10,7 @@
     backdrop-filter: var(--blur-backdrop-filter);
     background-color: var(--blur-background-color);
     color: var(--color);
+    font-size: 1em;
 }
 
 #nav_button:hover {
@@ -20,7 +21,7 @@
 #nav_popover {
     inset: unset; /* remove default positioning */
     right: 1em;
-    top: 3em;
+    top: 4em;
     border: var(--border-thickness) solid var(--blur-border-color);
     border-radius: var(--border-radius);
     background-color: var(--blur-background-color);
@@ -42,6 +43,7 @@
 }
 
 #nav_popover a {
+    font-size: 2em;
     color: var(--color);
     text-decoration: none;
 }
