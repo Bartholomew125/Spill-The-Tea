@@ -7,8 +7,8 @@ form {
     border: var(--border-thickness) solid var(--blur-border-color);
     border-radius: var(--border-radius);
     padding: var(--padding);
-    gap: 1rem;
-    width: 20rem;
+    gap: 1em;
+    width: 20em;
 }
 
 form > label {
@@ -19,6 +19,7 @@ form > input {
     border: var(--border-thickness) solid var(--blur-border-color);
     border-radius: var(--border-radius);
     padding: var(--padding);
+    font-size: 1em;
 }
 
 form > #submit {
@@ -29,4 +30,5 @@ form > #submit {
 
 form > #submit:hover{
     background-color: var(--background-color-hover);
+    cursor: pointer;
 }
