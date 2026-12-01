@@ -2,10 +2,11 @@
 
 {% block head %}
 <title>{{ title }}</title>
-<link rel="stylesheet" href="/static/styles/register.css">
+<link rel="stylesheet" href="/static/styles/pages/register.css">
 {% endblock head %}
 
 {% block body %}
+    <h1>Create Account</h1>
     <form action="" method="post">
         {{ form.email.label }}
         {{ form.email}}

@@ -1,0 +1,6 @@
+@import url("../base.css");
+@import url("./preview.css");
+
+body {
+    justify-content: start;
+}
