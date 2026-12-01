@@ -1,10 +1,24 @@
-@import url("../vars.css");
 @import url("../base.css");
-main{
-    width: 80%;
-    background-color: var(--background-color);
-    border: var(--border-thickness) solid var(--border-color);
+
+h1 {
+    backdrop-filter: var(--blur-backdrop-filter);
+    background-color: var(--blur-background-color);
+    padding: 0.5em;
     border-radius: var(--border-radius);
-    padding: var(--padding);
+    border: var(--border-thickness) solid var(--blur-border-color);
+    font-size: 3em;
 }
 
+footer {
+    backdrop-filter: var(--blur-backdrop-filter);
+    background-color: var(--blur-background-color);
+    border-radius: var(--border-radius);
+    border: var(--border-thickness) solid var(--blur-border-color);
+    bottom: 1em;
+    left: 1em;
+    position: absolute;
+    right: 1em;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
