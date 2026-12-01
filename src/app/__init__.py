@@ -349,7 +349,7 @@ def logout():
 
     if request.method == "POST" and form.validate():
         session.clear()
-        return redirect("/index")
+        return redirect("/")
 
     return render_template("logout.html", form=form, title=title, errors=errors)
 
