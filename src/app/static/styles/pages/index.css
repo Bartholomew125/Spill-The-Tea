@@ -1,12 +1,28 @@
 @import url("../base.css");
 
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin: 1em;
+    overflow: scroll;
+}
+
 h1 {
+    font-size: 2em;
+    text-align: center;
+}
+
+section {
     backdrop-filter: var(--blur-backdrop-filter);
     background-color: var(--blur-background-color);
-    padding: 0.5em;
+    padding: var(--padding);
     border-radius: var(--border-radius);
     border: var(--border-thickness) solid var(--blur-border-color);
-    font-size: 3em;
+}
+
+section p {
+    font-size: 1.5em;
 }
 
 footer {
