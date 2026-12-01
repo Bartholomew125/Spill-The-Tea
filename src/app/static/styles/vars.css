@@ -1,8 +1,8 @@
 :root {
-    --border-thickness: 1px;
+    --border-thickness: 0.1em;
     --border-color: black;
-    --border-radius: 15px;
-    --padding: 1rem;
+    --border-radius: 1em;
+    --padding: 1em;
     --background-color: darkslateblue;
     --background-color-hover: mediumslateblue;
     --color: white;
