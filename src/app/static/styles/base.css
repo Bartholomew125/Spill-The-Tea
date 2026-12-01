@@ -17,3 +17,9 @@ body {
     font-size: calc(min(2vh, 2vw));
 }
 
+
+@media (max-width: 800px) {
+    body {
+        font-size: calc(min(3vh, 3vw));
+    }
+}
