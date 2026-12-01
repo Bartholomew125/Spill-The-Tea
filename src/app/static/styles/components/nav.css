@@ -3,11 +3,13 @@
     position: fixed;
     right: 1em;
     top: 1em;
-    border: var(--border-thinkness) solid var(--border-color);
+    border: var(--border-thickness) solid var(--blur-border-color);
     border-radius: var(--border-radius);
     width: 3em;
     height: 3em;
-    background-color: var(--background-color);
+    backdrop-filter: var(--blur-backdrop-filter);
+    background-color: var(--blur-background-color);
+    color: var(--color);
 }
 
 #nav_button:hover {
@@ -19,9 +21,10 @@
     inset: unset; /* remove default positioning */
     right: 1em;
     top: 3em;
-    border: var(--border-thinkness) solid var(--border-color);
+    border: var(--border-thickness) solid var(--blur-border-color);
     border-radius: var(--border-radius);
-    background-color: var(--background-color);
+    background-color: var(--blur-background-color);
+    backdrop-filter: var(--blur-backdrop-filter);
 }
 
 #nav_popover ol {
@@ -35,7 +38,6 @@
 }
 
 #nav_popover li {
-    background-color: var(--background-color);
     margin: auto;
 }
 
