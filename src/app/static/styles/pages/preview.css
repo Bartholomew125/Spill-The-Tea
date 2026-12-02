@@ -18,14 +18,16 @@
 }
 
 .preview_content {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
     background-color: purple;
     height: 25vw;
     width: 25vw;
-    padding: 1em;
-    gap: 2em;
+    padding: 1vw;
+    gap: 2vw;
+    overflow-wrap: anywhere;
 }
 
 .preview_header {
@@ -34,19 +36,20 @@
 
 .preview_title {
     margin: 0;
-    font-size: 2.5rem;
+    font-size: 10cqi;
 }
 
 .preview_creator {
-    font-size: 2rem;
+    font-size: 8cqi;
 }
 
 .preview_description {
-    font-size: 1.5rem;
+    font-size: 7cqi;
+    overflow: hidden;
 }
 
 .preview_rating {
-    font-size: 2rem;
+    font-size: 8cqi;
     margin-top: auto;
     margin-left: auto;
 }

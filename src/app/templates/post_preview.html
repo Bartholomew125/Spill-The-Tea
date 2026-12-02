@@ -6,9 +6,9 @@
         <div class="preview_content">
             <div class="preview_header">
                 <h2 class="preview_title">{{ post.title }}</h2>
-                <span class="preview_creator">{{ creator }}</span>
+                <span class="preview_creator">{{ post.creator }}</span>
             </div>
-            <span class="preview_description">{{ post.description }}</span>
+            <span class="preview_description">{{ post.description[:250] }}...</span>
             <div class="preview_rating">
                 <span class="preview_upvotes">{{ post.upvotes }}</span>
             </div>
