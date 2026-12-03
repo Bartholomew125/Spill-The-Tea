@@ -6,7 +6,7 @@ from flask import Flask, redirect ,render_template, request, session
 from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
-from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm
+from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm, ProfileForm
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -322,6 +322,40 @@ def login():
 
     return render_template("login.html", form=form, title=title, errors=errors)
 
+
+@app.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    title = "Profile"
+    form = ProfileForm()
+    errors = []
+    user_id = session["user_id"]
+
+    user = db.session.execute(
+        select(User).where(User.id == user_id)
+    ).scalar_one()
+
+    if request.method == "POST" and form.validate():
+        new_display_name = form.display_name.data
+        assert new_display_name is not None
+
+        new_biography = form.biography.data
+        assert new_biography is not None
+
+        user.display_name = new_display_name
+        user.biography = new_biography
+
+        db.session.commit()
+        return redirect("/profile")
+
+    return render_template(
+        "profile.html",
+        title=title,
+        form=form,
+        curr_display_name=user.display_name,
+        curr_biography=user.biography,
+        errors=errors,
+    )
 
 @app.route("/post/<id>")
 def post(id: int):

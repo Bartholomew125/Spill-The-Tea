@@ -8,6 +8,7 @@ from wtforms import (
   SubmitField,
   StringField,
   MultipleFileField,
+  TextAreaField,
 )
 from wtforms.validators import InputRequired, Email, Length
 
@@ -85,6 +86,20 @@ class LoginForm(Form):
     remember_me = BooleanField(label="Remember me")
 
     submit = SubmitField(label="Login")
+
+
+class ProfileForm(Form):
+    display_name = StringField(
+        label = "Display name",
+        validators = [InputRequired("Plrease select a display name"), Length(max=32)]
+    )
+
+    biography = TextAreaField(
+        label = "Biography",
+        validators = [Length(max=128)]
+    )
+
+    submit = SubmitField(label="Save changes")
 
 
 class DeleteAccForm(Form):
