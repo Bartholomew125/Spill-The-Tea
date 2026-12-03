@@ -1,0 +1,18 @@
+{% extends 'base_form.html' %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/styles/pages/profile.css">
+{% endblock head %}
+
+{% block body %}
+    <h1>Profile</h1>
+    <form action="" method="post">
+        {{ form.display_name.label }}
+        {{ form.display_name(placeholder=curr_display_name) }}
+
+        {{ form.biography.label }}
+        {{ form.biography(placeholder=curr_biography) }}
+
+        {{ form.submit }}
+    </form>
+{% endblock body %}
