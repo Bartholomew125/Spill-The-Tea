@@ -11,6 +11,7 @@
     background-color: var(--blur-background-color);
     color: var(--color);
     font-size: 1em;
+    z-index: 1;
 }
 
 #nav_button img {
