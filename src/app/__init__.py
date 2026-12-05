@@ -35,7 +35,7 @@ class User(db.Model):
     __tablename__ = "users"
 
     id:            Mapped[int] = mapped_column(primary_key=True)
-    username:      Mapped[str] = mapped_column(String(32), unique=True)
+    email:         Mapped[str] = mapped_column(String(32), unique=True)
     password_hash: Mapped[str] = mapped_column(String(128)) # Depends on hashing algorithm.
     display_name:  Mapped[str] = mapped_column(String(32))
     biography:     Mapped[str] = mapped_column(String(1024))
@@ -125,7 +125,7 @@ def index():
 def search():
     """
     Handles searching for users by display name or posts by title.
-    The search matches patterns appearing anywhere in the username or title,
+    The search matches patterns appearing anywhere in the display name or title,
     depending on the selected search type and is performing using a query on
     the corresponding table.
     """
@@ -265,13 +265,13 @@ def register():
         password_hash = generate_password_hash(password)
 
         row = db.session.execute(
-            select(User).where(User.username == email)
+            select(User).where(User.email == email)
         ).one_or_none()
 
         if row is None:
             row = db.session.execute(
                 insert(User).values({
-                    "username": email,
+                    "email": email,
                     "password_hash": password_hash,
                     "display_name": f"Distinguished Tea Enjoyer",
                     "biography": ""
@@ -304,7 +304,7 @@ def login():
         assert entered_password is not None
 
         user = db.session.execute(
-            select(User).where(User.username == email)
+            select(User).where(User.email == email)
         ).scalar_one_or_none()
 
         if user and check_password_hash(user.password_hash, entered_password):
