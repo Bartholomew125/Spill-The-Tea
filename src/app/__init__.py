@@ -196,7 +196,7 @@ def feed():
     posts = db.session.execute(
         select(Post, User.display_name, PostImage.image_path)
         .where(Post.id.in_(session["post_ids"]))
-        .join(User, User.id == Post.user_id)
+        .join(User, User.email == Post.user_email)
         .join(PostImage, Post.id == PostImage.post_id)
     ).tuples().all()
 
@@ -247,7 +247,7 @@ def create_post():
 
             for i, image in enumerate(images):
                 assert image.filename is not None
-                image_path = f"/{user_id}/{new_post.id}/{i}"
+                image_path = f"/{user_email}/{new_post.id}/{i}"
                 absolute_path = "/" + str(app.config["IMAGES_FOLDER"]) + image_path
                 directory = os.path.dirname(absolute_path)
                 os.makedirs(directory, exist_ok=True)
