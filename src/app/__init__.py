@@ -184,18 +184,20 @@ def feed():
         session["post_ids"] = []
 
     if request.method == "POST" and form.validate():
-        new_posts = db.session.execute(
+        post_ids = db.session.execute(
             # Randomly sort the posts and then pick from top
-            select(Post).order_by(func.random()).limit(n)
+            select(Post.id).order_by(func.random()).limit(n)
         ).scalars().all()
 
         # Its not possible to save the posts themselves
-        # Neither efficient
-        session["post_ids"].extend([post.id for post in new_posts])
+        # Nor is it efficient
+        session["post_ids"].extend(post_ids)
 
     posts = db.session.execute(
-        select(Post, User.display_name).where(Post.id.in_(session["post_ids"]))
-        .join(User, User.email == Post.user_email)
+        select(Post, User.display_name, PostImage.image_path)
+        .where(Post.id.in_(session["post_ids"]))
+        .join(User, User.id == Post.user_id)
+        .join(PostImage, Post.id == PostImage.post_id)
     ).tuples().all()
 
     return render_template("feed.html", form=form, posts=posts)
