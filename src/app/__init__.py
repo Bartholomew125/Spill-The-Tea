@@ -27,6 +27,10 @@ app.config["SECRET_KEY"] = "Super Secret"
 # app.config['SESSION_COOKIE_SAMESITE'] = 'Strict' # CSRF mitigation
 
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+app.config["IMAGES_FOLDER"] = os.getenv("DATA_URL") + "/post_images"
+
+# All images are currently saved locally in the following directory
+os.makedirs(app.config["IMAGES_FOLDER"], exist_ok=True)
 
 db = SQLAlchemy(app, model_class=Base)
 
