@@ -3,17 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/styles/pages/post.css">
 </head>
 <body>
     <header>
         {% include 'navigation_menu.html' %}
     </header>
     <main>
-        {{ post.title }}
-        {{ creator }}
-        {{ post.description }}
-        {{ post.upvotes }}
-        {{ post.downvotes }}
+        <div id="container">
+            <div id="images">
+            {% for img in images %}
+                <img src="{{ img }}" alt="">
+            {% endfor %}
+            </div>
+            <h1>{{ post.title }}</h1>
+            <h2>By {{ creator }}</h2>
+            <p>{{ post.description }}</p>
+            <em>{{ post.upvotes }} Upvotes</em>
+        </div>
     </main>
 </body>
 </html>

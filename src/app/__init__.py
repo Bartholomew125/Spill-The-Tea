@@ -2,7 +2,7 @@ from functools import wraps
 import os
 from typing import Literal
 
-from flask import Flask, redirect ,render_template, request, session
+from flask import Flask, redirect ,render_template, request, send_from_directory, session, url_for
 from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
@@ -72,7 +72,7 @@ class PostImage(db.Model):
 
     id:        Mapped[int] = mapped_column(primary_key=True)
     post_id:   Mapped[int] = mapped_column(ForeignKey(Post.id))
-    image_path: Mapped[str] = mapped_column(String(255))
+    image_path:Mapped[str] = mapped_column(String(255))
 
 
 class Comment(db.Model):
@@ -244,16 +244,18 @@ def create_post():
             db.session.add(new_post)
             db.session.flush()
 
-            # All images are currently saved locally in the following directory
-            os.makedirs(f"{app.static_folder}/post_images", exist_ok=True)
 
-            for image in images:
-                save_path = f"post_images/{image.filename}"
-                image.save(f"{app.static_folder}/{save_path}")
+            for i, image in enumerate(images):
+                assert image.filename is not None
+                image_path = f"/{user_id}/{new_post.id}/{i}"
+                absolute_path = "/" + str(app.config["IMAGES_FOLDER"]) + image_path
+                directory = os.path.dirname(absolute_path)
+                os.makedirs(directory, exist_ok=True)
+                image.save(absolute_path)
 
                 new_image = PostImage()
                 new_image.post_id = new_post.id
-                new_image.image_path = save_path
+                new_image.image_path = image_path.removeprefix("/")
 
                 db.session.add(new_image)
 
@@ -338,6 +340,11 @@ def login():
     return render_template("login.html", form=form, title=title, errors=errors)
 
 
+@app.route("/api/images/<path:image_path>")
+def image(image_path):
+    return send_from_directory("/" + app.config["IMAGES_FOLDER"], image_path)
+
+
 @app.route("/post/<id>")
 def post(id: int):
     """
@@ -349,7 +356,18 @@ def post(id: int):
         return {"error": "Post not found"}, 404
     user = db.session.get(User, post.user_email)
     creator = user.display_name if user else "Unknown User"
-    return render_template("post.html", post=post, creator=creator)
+    images = db.session.execute(
+        select(PostImage.image_path)
+        .join(Post, Post.id == PostImage.post_id)
+        .where(Post.id == post.id)
+    ).scalars().all()
+
+    images = [
+        url_for("image", image_path=image_path)
+        for image_path in images
+    ]
+
+    return render_template("post.html", post=post, creator=creator, images=images)
 
 
 @app.route("/logout", methods=["GET", "POST"])

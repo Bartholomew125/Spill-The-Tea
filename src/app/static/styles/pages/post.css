@@ -1,2 +1,37 @@
 @import url("../base.css");
-@import url("../components/form.css");
+
+body {
+    justify-content: start;
+}
+
+#container {
+    backdrop-filter: var(--blur-backdrop-filter);
+    background-color: var(--blur-background-color);
+    border-radius: var(--border-radius);
+    border: var(--border-thickness) solid var(--blur-border-color);
+    margin: 1em;
+    padding: var(--padding);
+}
+
+#images {
+	display: flex;
+	gap: 1em;
+	overflow-x: scroll;
+}
+
+img {
+	width: 10em;
+}
+
+h1 {
+	text-align: center;
+}
+
+h2 {
+	font-size: 1em;
+	margin-top: -1em;
+}
+
+em {
+    text-align: end;
+}
