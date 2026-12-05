@@ -34,8 +34,7 @@ db = SQLAlchemy(app, model_class=Base)
 class User(db.Model):
     __tablename__ = "users"
 
-    id:            Mapped[int] = mapped_column(primary_key=True)
-    email:         Mapped[str] = mapped_column(String(32), unique=True)
+    email:         Mapped[str] = mapped_column(String(32), primary_key=True)
     password_hash: Mapped[str] = mapped_column(String(128)) # Depends on hashing algorithm.
     display_name:  Mapped[str] = mapped_column(String(32))
     biography:     Mapped[str] = mapped_column(String(1024))
@@ -48,15 +47,15 @@ class UserFollows(db.Model):
         PrimaryKeyConstraint("following_user", "follower_user")
     )
 
-    following_user: Mapped[int] = mapped_column(ForeignKey(User.id))
-    follower_user:  Mapped[int] = mapped_column(ForeignKey(User.id))
+    following_user: Mapped[str] = mapped_column(ForeignKey(User.email))
+    follower_user:  Mapped[str] = mapped_column(ForeignKey(User.email))
 
 
 class Post(db.Model):
     __tablename__ = "posts"
 
     id:          Mapped[int] = mapped_column(primary_key=True)
-    user_id:     Mapped[int] = mapped_column(ForeignKey(User.id))
+    user_email:     Mapped[str] = mapped_column(ForeignKey(User.email))
     title:       Mapped[str] = mapped_column(String(32))
     description: Mapped[str] = mapped_column(String(1024))
     upvotes:     Mapped[int] = mapped_column(default=0)
@@ -75,7 +74,7 @@ class Comment(db.Model):
     __tablename__ = "comments"
 
     id:      Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey(User.id))
+    user_email: Mapped[str] = mapped_column(ForeignKey(User.email))
     post_id: Mapped[int] = mapped_column(ForeignKey(Post.id))
     text:    Mapped[str] = mapped_column(String(128))
 
@@ -85,7 +84,7 @@ class Collection(db.Model):
 
     id:      Mapped[int] = mapped_column(primary_key=True)
     title:   Mapped[str] = mapped_column(String(32), nullable=False)
-    user_id: Mapped[int] = mapped_column(ForeignKey(User.id))
+    user_email: Mapped[str] = mapped_column(ForeignKey(User.email))
 
 
 class CollectionPost(db.Model):
@@ -106,10 +105,21 @@ with app.app_context():
 def login_required(f):
     @wraps(f)
     def wrap(*args, **kwargs):
-        if session.get("user_id") is not None:
-            return f(*args, **kwargs)
-        else:
+        user_email = session.get("user_email")
+
+        if user_email is None:
             return redirect("/login")
+
+        user = db.session.execute(
+            select(User).where(User.email == user_email)
+        ).scalar_one_or_none()
+
+        if user is None:
+            session.clear()
+            return redirect("/login")
+
+        return f(*args, **kwargs)
+
     return wrap
 
 
@@ -180,7 +190,7 @@ def feed():
 
     posts = db.session.execute(
         select(Post, User.display_name).where(Post.id.in_(session["post_ids"]))
-        .join(User, User.id == Post.user_id)
+        .join(User, User.email == Post.user_email)
     ).tuples().all()
 
     return render_template("feed.html", form=form, posts=posts)
@@ -194,7 +204,7 @@ def create_post():
     and image paths are stored in the database, while the actual image files
     are saved locally.
     """
-    user_id: int = session["user_id"]
+    user_email = session["user_email"]
     
     form = PostForm(request.form, request.files)
     title = "Create post"
@@ -219,7 +229,7 @@ def create_post():
 
         if not errors:
             new_post = Post()
-            new_post.user_id = user_id
+            new_post.user_email = user_email
             new_post.title = post_title
             new_post.description = post_description
 
@@ -309,12 +319,9 @@ def login():
 
         if user and check_password_hash(user.password_hash, entered_password):
             session.clear()
-            # User id is preferred over username (email)
-            # Since the id is fixed but username might change over time
-            session["user_id"] = user.id
+            session["user_email"] = user.email
             # TODO: If remember_me was set, then maybe add permanant or longer session
 
-            #TODO: Redirect to e.g. home page on successful login
             return redirect("/")
             
         else:
@@ -332,7 +339,7 @@ def post(id: int):
     post = db.session.get(Post, id)
     if not post:
         return {"error": "Post not found"}, 404
-    user = db.session.get(User, post.user_id)
+    user = db.session.get(User, post.user_email)
     creator = user.display_name if user else "Unknown User"
     return render_template("post.html", post=post, creator=creator)
 
@@ -362,7 +369,7 @@ def delete_account():
     ensure authenticity. Currently only the account is deleted, meaning that
     posts and comments created using this accound are left untouched.
     """
-    user_id = session.get("user_id")
+    user_email = session.get("user_email")
 
     form = DeleteAccForm(request.form)
     title = "Delete account"
@@ -373,7 +380,7 @@ def delete_account():
         assert entered_password is not None
 
         user = db.session.execute(
-            select(User).where(User.id == user_id)
+            select(User).where(User.email == user_email)
         ).scalar_one_or_none()
 
         if user and check_password_hash(user.password_hash, entered_password):
