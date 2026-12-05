@@ -6,6 +6,7 @@ from flask import Flask, redirect ,render_template, request, session
 from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.datastructures import CombinedMultiDict
 from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm
 
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -210,7 +211,7 @@ def create_post():
     """
     user_email = session["user_email"]
     
-    form = PostForm(request.form, request.files)
+    form = PostForm(CombinedMultiDict([request.form, request.files]))
     title = "Create post"
     errors = []
     supported_formats = ["jpg", "jpeg", "png", "webp"]
@@ -224,6 +225,7 @@ def create_post():
         # The assertions are just for pylance
         assert post_title is not None
         assert post_description is not None
+        assert len(images)
 
         for image in images:
             name = image.filename
