@@ -253,15 +253,15 @@ def create_post():
 
             for i, image in enumerate(images):
                 assert image.filename is not None
-                image_path = f"/{user_email}/{new_post.id}/{i}"
-                absolute_path = "/" + str(app.config["IMAGES_FOLDER"]) + image_path
+                image_path = f"{user_email}/{new_post.id}/{i}"
+                absolute_path = str(app.config["IMAGES_FOLDER"]) + "/" + image_path
                 directory = os.path.dirname(absolute_path)
                 os.makedirs(directory, exist_ok=True)
                 image.save(absolute_path)
 
                 new_image = PostImage()
                 new_image.post_id = new_post.id
-                new_image.image_path = image_path.removeprefix("/")
+                new_image.image_path = image_path
 
                 db.session.add(new_image)
 
@@ -348,7 +348,7 @@ def login():
 
 @app.route("/api/images/<path:image_path>")
 def image(image_path):
-    return send_from_directory("/" + app.config["IMAGES_FOLDER"], image_path)
+    return send_from_directory(app.config["IMAGES_FOLDER"]+"/", image_path)
 
 
 @app.route("/post/<id>")
