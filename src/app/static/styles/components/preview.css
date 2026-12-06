@@ -1,20 +1,23 @@
 @import url("../vars.css");
 
 .preview_link {
-    color: inherit;
+    color: var(--color);
     text-decoration: none;
 }
 
 .preview_post {
     display: flex;
+    backdrop-filter: var(--blur-backdrop-filter);
+    background-color: var(--blur-background-color);
+    border-radius: var(--border-radius);
+    border: var(--border-thickness) solid var(--blur-border-color);
+    overflow: hidden;
+    width: 50vw;
     margin: 1vw;
 }
 
 .preview_image {
-    box-sizing: border-box;
-    background-color: blue;
-    height: 25vw;
-    width: 25vw;
+    width: 50%;
 }
 
 .preview_content {
@@ -22,16 +25,10 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    background-color: purple;
-    height: 25vw;
-    width: 25vw;
+    width: 50%;
     padding: 1vw;
     gap: 2vw;
     overflow-wrap: anywhere;
-}
-
-.preview_header {
-    gap: 0;
 }
 
 .preview_title {
@@ -45,7 +42,6 @@
 
 .preview_description {
     font-size: 7cqi;
-    overflow: hidden;
 }
 
 .preview_rating {

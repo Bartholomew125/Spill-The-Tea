@@ -3,11 +3,11 @@ import os
 from typing import Literal
 
 from flask import Flask, redirect ,render_template, request, send_from_directory, session, url_for
-from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func
+from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func, update
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.datastructures import CombinedMultiDict
-from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm
+from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm, UpvoteForm
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -193,11 +193,17 @@ def feed():
         # Nor is it efficient
         session["post_ids"].extend(post_ids)
 
+    first_images = (
+        select(func.min(PostImage.id))
+        .group_by(PostImage.post_id)
+    )
+
     posts = db.session.execute(
         select(Post, User.display_name, PostImage.image_path)
         .where(Post.id.in_(session["post_ids"]))
         .join(User, User.email == Post.user_email)
         .join(PostImage, Post.id == PostImage.post_id)
+        .where(PostImage.id.in_(first_images))
     ).tuples().all()
 
     return render_template("feed.html", form=form, posts=posts)
@@ -367,7 +373,9 @@ def post(id: int):
         for image_path in images
     ]
 
-    return render_template("post.html", post=post, creator=creator, images=images)
+    form = UpvoteForm()
+
+    return render_template("post.html", post=post, creator=creator, images=images, form=form)
 
 
 @app.route("/logout", methods=["GET", "POST"])
@@ -419,3 +427,15 @@ def delete_account():
             errors.append("Incorrect password")
 
     return render_template("delete_account.html", form=form, title=title, errors=errors)
+
+@app.route("/post/<post_id>/upvote", methods=["POST"])
+@login_required
+def upvote(post_id):
+    db.session.execute(
+        update(Post)
+        .where(Post.id == post_id)
+        .values(upvotes=Post.upvotes + 1)
+    )
+    db.session.commit()
+
+    return redirect(f"/post/{post_id}")
