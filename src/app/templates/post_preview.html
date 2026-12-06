@@ -1,14 +1,16 @@
-<a class="preview_link" href="/post/{{ post.id }}">
+<a href="/post/{{ post.id }}">
     <div class="preview_post">
-        <img class="preview_image" src="{{ url_for('image', image_path=image_path) }}">
-        <div class="preview_content">
-            <div class="preview_header">
-                <h1 class="preview_title">{{ post.title }}</h1>
-                <span class="preview_creator">{{ creator }}</span>
+        <img src="{{ image_path }}" alt="">
+        <div class="content">
+            <div class="header">
+                <h1>{{ post.title }}</h2>
+                <h2>{{ creator }}</h2>
             </div>
-            <span class="preview_description">{{ post.description[:250] }}...</span>
-            <div class="preview_rating">
-                <span class="preview_upvotes">▲ {{ post.upvotes }}</span>
+            <p>
+                {{ post.description[:250] }}...
+            </p>
+            <div class="upvotes">
+                {{ post.upvotes }}
             </div>
         </div>
     </div>

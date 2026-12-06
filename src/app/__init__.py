@@ -193,18 +193,25 @@ def feed():
         # Nor is it efficient
         session["post_ids"].extend(post_ids)
 
-    first_images = (
-        select(func.min(PostImage.id))
-        .group_by(PostImage.post_id)
+    # https://docs.sqlalchemy.org/en/21/tutorial/data_select.html#scalar-and-correlated-subqueries
+    first_image = (
+        select(PostImage.image_path)
+        .where(PostImage.post_id == Post.id)
+        .order_by(PostImage.id)
+        .limit(1)
+        .scalar_subquery()
     )
 
     posts = db.session.execute(
-        select(Post, User.display_name, PostImage.image_path)
-        .where(Post.id.in_(session["post_ids"]))
+        select(Post, User.display_name, first_image.label("image_path"))
         .join(User, User.email == Post.user_email)
-        .join(PostImage, Post.id == PostImage.post_id)
-        .where(PostImage.id.in_(first_images))
+        .where(Post.id.in_(session["post_ids"]))
     ).tuples().all()
+
+    posts = [
+        (p, dn, url_for("image", image_path=image_path))
+        for p, dn, image_path in posts
+    ]
 
     return render_template("feed.html", form=form, posts=posts)
 
