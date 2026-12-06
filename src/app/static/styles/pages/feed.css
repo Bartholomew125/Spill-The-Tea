@@ -1,6 +1,7 @@
 @import url("../base.css");
-@import url("./preview.css");
+@import url("../components/preview.css");
 
 body {
     justify-content: start;
+    overflow-y: auto;
 }

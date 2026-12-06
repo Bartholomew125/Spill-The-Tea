@@ -1,37 +1,59 @@
 @import url("../base.css");
+@import url("../vars.css");
 
 body {
     justify-content: start;
+    overflow-y: auto;
 }
 
-#container {
-    backdrop-filter: var(--blur-backdrop-filter);
-    background-color: var(--blur-background-color);
-    border-radius: var(--border-radius);
+.post {
+    display: flex;
+    flex-direction: column;
+    gap: 0vw;
+    width: 75vw;
+    height: fit-content;
+    padding: 1vw;
+    overflow-wrap: anywhere;
+
     border: var(--border-thickness) solid var(--blur-border-color);
-    margin: 1em;
-    padding: var(--padding);
+    border-radius: var(--border-radius);
+    background-color: var(--blur-background-color);
+    backdrop-filter: var(--blur-backdrop-filter);
 }
 
-#images {
-	display: flex;
-	gap: 1em;
-	overflow-x: scroll;
+.post-images {
+    display: flex;
+    gap: 1vw;
+    width: 100%;
+    overflow-x: auto;
 }
 
-img {
-	width: 10em;
+.post-images img {
+    height: 30vh;
+    flex-shrink: 0;
 }
 
-h1 {
-	text-align: center;
+.post_title {
+    margin: 0;
+    font-size: 5cqi;
 }
 
-h2 {
-	font-size: 1em;
-	margin-top: -1em;
+.post_creator {
+    font-size: 4cqi;
 }
 
-em {
-    text-align: end;
+.post_description {
+    margin: 1cqi;
+    font-size: 3cqi;
+}
+
+.post_upvotes {
+    font-size: 4cqi;
+    margin-top: auto;
+    margin-left: auto;
+}
+
+.upvote-button {
+    all: unset;
+    cursor: pointer;
 }
