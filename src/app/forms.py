@@ -100,5 +100,8 @@ class DeleteAccForm(Form):
 
     submit = SubmitField(label="Delete account")
 
+class UpvoteForm(Form):
+    submit = SubmitField(label="▲")
+
 class LogOutForm(Form):
     submit = SubmitField(label="Log out")

@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/static/styles/pages/post.css">
 </head>
 <body>
@@ -10,16 +8,21 @@
         {% include 'navigation_menu.html' %}
     </header>
     <main>
-        <div id="container">
-            <div id="images">
-            {% for img in images %}
-                <img src="{{ img }}" alt="">
-            {% endfor %}
+        <div class="post">
+            <div class="post-images">
+                {% for img in images %}
+                    <img src="{{ img }}" alt="">
+                {% endfor %}
             </div>
-            <h1>{{ post.title }}</h1>
-            <h2>By {{ creator }}</h2>
-            <p>{{ post.description }}</p>
-            <em>{{ post.upvotes }} Upvotes</em>
+            <h1 class="post_title">{{ post.title }}</h1>
+            <span class="post_creator">{{ creator }}</span>
+            <span class="post_description">{{ post.description }}</span>
+            <span class="post_upvotes">
+                <form method="post" action="/post/{{ post.id }}/upvote" style="display: inline;">
+                    {{ form.submit(class="upvote-button") }}
+                </form>
+                {{ post.upvotes }}
+            </span>
         </div>
     </main>
 </body>
