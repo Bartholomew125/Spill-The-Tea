@@ -23,14 +23,15 @@ app = Flask(__name__)
 
 app.config["SECRET_KEY"] = "Super Secret"
 
-# Session cookie parameters
-# app.config['SESSION_COOKIE_SECURE'] = True
-# app.config['SESSION_COOKIE_HTTPONLY'] = True
-# app.config['SESSION_COOKIE_SAMESITE'] = 'Strict' # CSRF mitigation
+# Session cookie parameters and security
+# The first 3 are from slides
+app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Strict' # CSRF mitigation
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 app.config["IMAGES_FOLDER"] = os.getenv("DATA_URL") + "/post_images"
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 
 # All images are currently saved locally in the following directory
 os.makedirs(app.config["IMAGES_FOLDER"], exist_ok=True)
