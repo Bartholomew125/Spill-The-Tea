@@ -290,7 +290,7 @@ def create_post():
             db.session.flush()
 
 
-            for i, image in enumerate(images):
+            for i, image in enumerate(images, start=1):
                 assert image.filename is not None
                 image_path = f"{user_email}/{new_post.id}/{i}"
                 absolute_path = str(app.config["IMAGES_FOLDER"]) + "/" + image_path
