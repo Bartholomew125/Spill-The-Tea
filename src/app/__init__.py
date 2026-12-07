@@ -67,6 +67,16 @@ class Post(db.Model):
     downvotes:   Mapped[int] = mapped_column(default=0)
 
 
+class UserUpvotes(db.Model):
+    __tablename__ = "user_votes"
+    __table_args__ = (
+        PrimaryKeyConstraint("user_email", "post_id"),
+    )
+
+    user_email: Mapped[str] = mapped_column(ForeignKey(User.email))
+    post_id:    Mapped[int] = mapped_column(ForeignKey(Post.id))
+
+
 class PostImage(db.Model):
     __tablename__ = "post_images"
 
@@ -438,11 +448,24 @@ def delete_account():
 @app.route("/post/<post_id>/upvote", methods=["POST"])
 @login_required
 def upvote(post_id):
-    db.session.execute(
-        update(Post)
-        .where(Post.id == post_id)
-        .values(upvotes=Post.upvotes + 1)
-    )
-    db.session.commit()
+    user_email = session.get("user_email")
 
-    return redirect(f"/post/{post_id}")
+    existing_vote = db.session.execute(
+        select(UserUpvotes)
+        .where(UserUpvotes.post_id == post_id)
+        .where(UserUpvotes.user_email == user_email)
+    ).scalar_one_or_none()
+
+    if not existing_vote:
+        db.session.execute(
+            update(Post)
+            .where(Post.id == post_id)
+            .values(upvotes=Post.upvotes + 1)
+        )
+        db.session.execute(
+            insert(UserUpvotes)
+            .values(user_email=user_email, post_id=post_id)
+        )
+        db.session.commit()
+
+    return redirect(f"/post/{post_id}?has_voted=1")
