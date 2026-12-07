@@ -11,6 +11,7 @@ from wtforms import (
   TextAreaField,
 )
 from wtforms.validators import InputRequired, Email, Length
+from flask_wtf.file import FileRequired, FileAllowed
 
 
 # https://stackoverflow.com/questions/58105688/how-to-put-description-of-the-field-in-the-form-field
@@ -33,7 +34,8 @@ class PostForm(Form):
     images = MultipleFileField(
         label = "Images",
         validators = [
-            InputRequired(message="Please add at least one image to the post"),
+            FileRequired(message="Please add at least one image to the post"),
+            FileAllowed(["jpg", "jpeg", "png", "webp"], "Only Images")
         ]
     )
 

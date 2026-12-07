@@ -280,12 +280,6 @@ def create_post():
         assert post_description is not None
         assert len(images)
 
-        for image in images:
-            name = image.filename
-            assert name is not None
-            if name.split(".")[-1].lower() not in supported_formats:
-                errors.append(f"Unsupported image format: {name}")
-
         if not errors:
             new_post = Post()
             new_post.user_email = user_email
