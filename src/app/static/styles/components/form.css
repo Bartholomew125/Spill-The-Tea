@@ -22,13 +22,22 @@ form > input {
     font-size: 1em;
 }
 
+form > select {
+    appearance: none;
+    color: var(--color);
+    border: var(--border-thickness) solid var(--border-color);
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+    background-color: var(--background-color);
+}
+
 form > #submit {
     align-self: center;
     width: 50%;
     background-color: var(--blur-border-color);
 }
 
-form > #submit:hover{
+form > #submit:hover, form > select:hover {
     background-color: var(--background-color-hover);
     cursor: pointer;
 }
