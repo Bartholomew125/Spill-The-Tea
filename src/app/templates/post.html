@@ -14,15 +14,18 @@
                     <img src="{{ img }}" alt="">
                 {% endfor %}
             </div>
-            <h1 class="post_title">{{ post.title }}</h1>
-            <span class="post_creator">{{ creator }}</span>
-            <span class="post_description">{{ post.description }}</span>
-            <span class="post_upvotes">
-                <form method="post" action="/post/{{ post.id }}/upvote" style="display: inline;">
-                    {{ form.submit(class="upvote-button") }}
+
+            <h1>{{ post.title }}</h1>
+            <h2>{{ creator }}</h2>
+            <p>{{ post.description }}</p>
+
+            <div class="post_upvotes">
+                <span id="upvote_number">{{ post.upvotes }}</span>
+
+                <form method="post" action="/post/{{ post.id }}/upvote">
+                    {{ form.submit(id="upvote_button") }}
                 </form>
-                {{ post.upvotes }}
-            </span>
+            </div>
         </div>
     </main>
 </body>

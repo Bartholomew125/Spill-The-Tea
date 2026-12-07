@@ -33,27 +33,47 @@ body {
     flex-shrink: 0;
 }
 
-.post_title {
-    margin: 0;
-    font-size: 5cqi;
+h1 {
+    font-size: 3rem;
+    margin-bottom: 0;
 }
 
-.post_creator {
-    font-size: 4cqi;
+h1 + h2 {
+    font-size: 2;
+    margin-top: 0;
 }
 
-.post_description {
-    margin: 1cqi;
-    font-size: 3cqi;
+p {
+    font-size: 1.5rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
 }
 
 .post_upvotes {
-    font-size: 4cqi;
-    margin-top: auto;
-    margin-left: auto;
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    align-items: center;
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
 }
 
-.upvote-button {
-    all: unset;
-    cursor: pointer;
+.post_upvotes > form {
+    padding: 0;
+    width: auto;
+    height: auto;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+#upvote_number {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+#upvote_button {
+    width: auto;
+    align-self: auto;
+    margin: 0;
 }
