@@ -1,6 +1,6 @@
 @import url("../vars.css");
 
-.preview_link {
+a {
     color: var(--color);
     text-decoration: none;
 }
