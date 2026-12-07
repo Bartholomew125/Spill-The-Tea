@@ -1,8 +1,8 @@
 @import url("../base.css");
-@import url("../vars.css");
+@import url("../components/form.css");
 
 body {
-    justify-content: start;
+    justify-content: center;
     overflow-y: auto;
 }
 
