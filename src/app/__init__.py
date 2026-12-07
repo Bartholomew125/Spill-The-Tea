@@ -1,6 +1,7 @@
 from functools import wraps
 import os
 from typing import Literal
+from datetime import timedelta
 
 from flask import Flask, redirect ,render_template, request, send_from_directory, session, url_for
 from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func, update
@@ -29,6 +30,7 @@ app.config["SECRET_KEY"] = "Super Secret"
 
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 app.config["IMAGES_FOLDER"] = os.getenv("DATA_URL") + "/post_images"
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 
 # All images are currently saved locally in the following directory
 os.makedirs(app.config["IMAGES_FOLDER"], exist_ok=True)
@@ -378,7 +380,9 @@ def login():
         if user and check_password_hash(user.password_hash, entered_password):
             session.clear()
             session["user_email"] = user.email
-            # TODO: If remember_me was set, then maybe add permanant or longer session
+
+            if form.remember_me.data:
+                session.permanent = True
 
             return redirect("/")
             
