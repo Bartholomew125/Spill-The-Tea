@@ -156,6 +156,7 @@ def search():
     """
     form = SearchForm(request.form)
     res = []
+    search_users: bool = False
     if request.method == "POST" and form.validate():
         selected_type: Literal["users", "posts"] = form.type_select.data
         query = form.search_bar.data
@@ -163,19 +164,43 @@ def search():
 
         match selected_type:
             case "posts":
-                rows = db.session.execute(
-                    select(Post).where(Post.title.like(f"%{query}%"))
-                ).all()
-                res = [row[0].title for row in rows]
+                first_image = (
+                    select(PostImage.image_path)
+                    .where(PostImage.post_id == Post.id)
+                    .order_by(PostImage.id)
+                    .limit(1)
+                    .scalar_subquery()
+                )
+
+                res = db.session.execute(
+                    select(first_image, Post.title, User.display_name, Post.description)
+                    .where(
+                        Post.title.like(f"%{query}%")
+                        | Post.description.like(f"%{query}%")
+                        | User.display_name.like(f"%{query}%")
+                    )
+                    .join(User, User.email == Post.user_email)
+                ).tuples().all()
+
+                res = list(map(
+                    lambda x: (url_for("image", image_path=x[0]), x[1], x[2], x[3]),
+                    res
+                ))
+
             case "users":
-                rows = db.session.execute(
-                    select(User).where(User.display_name.like(f"%{query}%"))
-                ).all()
-                res = [row[0].display_name for row in rows]
+                search_users = True
+                res = db.session.execute(
+                    select(User.display_name, User.biography)
+                    .where(
+                        User.display_name.like(f"%{query}%")
+                        | User.biography.like(f"%{query}%")
+                    )
+                ).tuples().all()
+
             case _:
                 return {"error": "Unknown search type selected"}, 400
 
-    return render_template("search.html", form=form, res=res)
+    return render_template("search.html", form=form, res=res, search_users=search_users)
 
 
 @app.route("/feed", methods=["GET", "POST"])

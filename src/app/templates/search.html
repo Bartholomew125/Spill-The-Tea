@@ -10,9 +10,23 @@
         {{ form.type_select }}
     </form>
     <ol id="search_results">
-    {% for row in res %}
-        <li>{{ row }}</li>    
-    {% endfor %}
+    {% if search_users %}
+        {% for display_name, biography in res %}
+        <li>
+            <h1>{{ display_name }}</h1>
+            <p>{{ biography }}</p>
+        </li>    
+        {% endfor %}
+    {% else %}
+        {% for image_path, title, creator, description in res %}
+        <li>
+            <img src="{{ image_path }}">
+            <h1>{{ title }}</h1>
+            <h2>{{ creator }}</h2>
+            <p>{{ description }}</p>
+        </li>    
+        {% endfor %}
+    {% endif %}
     </ol>
 {% endblock body %}
 
