@@ -18,17 +18,32 @@ form > label {
 form > input {
     border: var(--border-thickness) solid var(--blur-border-color);
     border-radius: var(--border-radius);
-    padding: var(--padding);
+    padding: calc(var(--padding) / 2);
     font-size: 1em;
+    font-family: inherit;
 }
 
 form > select {
     appearance: none;
     color: var(--color);
     border: var(--border-thickness) solid var(--border-color);
-    padding: var(--padding);
+    padding: calc(var(--padding) / 2);
+    font-size: 1em;
+    font-family: inherit;
     border-radius: var(--border-radius);
     background-color: var(--background-color);
+}
+
+form > textarea {
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing */
+    field-sizing: content;
+    font-family: inherit;
+    font-size: 1em;
+    padding: calc(var(--padding) / 2);
+    resize: none;
+    width: 100%;
 }
 
 form > #submit {
