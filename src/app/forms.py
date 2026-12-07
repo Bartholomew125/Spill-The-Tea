@@ -8,6 +8,7 @@ from wtforms import (
   SubmitField,
   StringField,
   MultipleFileField,
+  TextAreaField,
 )
 from wtforms.validators import InputRequired, Email, Length
 
@@ -36,7 +37,7 @@ class PostForm(Form):
         ]
     )
 
-    description = StringField(
+    description = TextAreaField(
         label = "Description",
         validators = [
             InputRequired(message="Please add a description to the post"),
