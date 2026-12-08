@@ -259,7 +259,7 @@ def image(image_path):
 
 
 @app.route("/post/<id>")
-def post(id: int):
+def get_post(id: int):
     """
     Retrieves and displays a specific post along with its creator's information.
     Returns an error if the requested post does not exist.
