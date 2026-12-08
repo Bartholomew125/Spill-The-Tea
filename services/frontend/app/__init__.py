@@ -2,11 +2,12 @@ from functools import wraps
 import os
 from typing import Literal
 from datetime import timedelta
+import requests
 
 from flask import Flask, redirect ,render_template, request, send_from_directory, session, url_for
 from werkzeug.datastructures import CombinedMultiDict
 from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm, UpvoteForm
-import requests
+
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -194,29 +195,18 @@ def register():
         email = form.email.data
         password = form.password.data
 
-        # The assertion ensures pylance
-        assert password is not None
-        password_hash = generate_password_hash(password)
+        response = requests.post(
+            "https://users/register",
+            json={
+                "email": email,
+                "password": password,
+            }
+        )
 
-        row = db.session.execute(
-            select(User).where(User.email == email)
-        ).one_or_none()
-
-        if row is None:
-            row = db.session.execute(
-                insert(User).values({
-                    "email": email,
-                    "password_hash": password_hash,
-                    "display_name": f"Distinguished Tea Enjoyer",
-                    "biography": ""
-                })
-            )
-            db.session.commit()
-
+        if response.status_code == 201:
             return redirect("/login")
 
-        else:
-            errors.append("User already exists")
+        errors.append("Something went wrong")
 
     return render_template("register.html", form=form, title=title, errors=errors)
 
@@ -234,24 +224,31 @@ def login():
 
     if request.method == "POST" and form.validate():
         email = form.email.data
-        entered_password = form.password.data
-        assert entered_password is not None
+        password = form.password.data
+        assert password is not None
 
-        user = db.session.execute(
-            select(User).where(User.email == email)
-        ).scalar_one_or_none()
+        response = requests.post(
+            "https://users/login",
+            json = {
+                "email": email,
+                "password": password,
+            }
+        )
 
-        if user and check_password_hash(user.password_hash, entered_password):
+        if response.status_code == 201:
             session.clear()
-            session["user_email"] = user.email
+            session["user_email"] = email
 
             if form.remember_me.data:
                 session.permanent = True
 
             return redirect("/")
-            
+
+        elif response.status_code == 403:
+            errors.append("Incorrect password or email")
+
         else:
-            errors.append("Invalid email or password")
+            errors.append("Could not log in")
 
     return render_template("login.html", form=form, title=title, errors=errors)
 
@@ -313,28 +310,33 @@ def delete_account():
     ensure authenticity. Currently only the account is deleted, meaning that
     posts and comments created using this accound are left untouched.
     """
-    user_email = session.get("user_email")
+    email = session.get("user_email")
 
     form = DeleteAccForm(request.form)
     title = "Delete account"
     errors = []
 
     if request.method == "POST" and form.validate():
-        entered_password = form.password.data
-        assert entered_password is not None
+        password = form.password.data
+        assert password is not None
 
-        user = db.session.execute(
-            select(User).where(User.email == user_email)
-        ).scalar_one_or_none()
+        response = requests.delete(
+            "https://users/delete",
+            json = {
+                "email": email,
+                "password": password
+            }
+        )
 
-        if user and check_password_hash(user.password_hash, entered_password):
-            db.session.delete(user)
-            db.session.commit()
+        if response.status_code == 200:
             session.clear()
-
             return redirect("/login")
-        else:
+
+        elif response.status_code == 403:
             errors.append("Incorrect password")
+
+        else:
+            errors.append("Something went wrong, try again")
 
     return render_template("delete_account.html", form=form, title=title, errors=errors)
 
