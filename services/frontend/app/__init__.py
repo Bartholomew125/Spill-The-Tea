@@ -97,31 +97,16 @@ def feed():
     displayed.
     """
     form = LoadFeedForm()
-    n = 5
+    posts = []
 
     if request.method == "POST" and form.validate():
-        if session.get("user_email")
-        response = requests.get(f"https://feed?user={session["user_email"]}")
+        user = session.get("user_email") if session.get("user_email") else "null"
+        response = requests.get(f"https://feed?user={user}&page=0")
 
-    # https://docs.sqlalchemy.org/en/21/tutorial/data_select.html#scalar-and-correlated-subqueries
-    first_image = (
-        select(PostImage.image_path)
-        .where(PostImage.post_id == Post.id)
-        .order_by(PostImage.id)
-        .limit(1)
-        .scalar_subquery()
-    )
-
-    posts = db.session.execute(
-        select(Post, User.display_name, first_image.label("image_path"))
-        .join(User, User.email == Post.user_email)
-        .where(Post.id.in_(session["post_ids"]))
-    ).tuples().all()
-
-    posts = [
-        (p, dn, url_for("image", image_path=image_path))
-        for p, dn, image_path in posts
-    ]
+        if not response.ok:
+            return response
+        
+        posts = response.json()["result"]
 
     return render_template("feed.html", form=form, posts=posts)
 
