@@ -206,7 +206,11 @@ def register():
         if response.status_code == 201:
             return redirect("/login")
 
-        errors.append("Something went wrong")
+        elif response.status_code == 409:
+            errors.append("User already exists")
+
+        else:
+            errors.append("Something went wrong")
 
     return render_template("register.html", form=form, title=title, errors=errors)
 
