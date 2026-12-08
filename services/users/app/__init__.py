@@ -1,14 +1,10 @@
-from functools import wraps
 import os
-from typing import Literal
 from datetime import timedelta
 
-from flask import Flask, redirect ,render_template, request, send_from_directory, session, url_for, jsonify
-from sqlalchemy import CheckConstraint, ForeignKey, PrimaryKeyConstraint, String, insert, select, func, update
+from flask import Flask, request, jsonify
+from sqlalchemy import String, insert, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
-from werkzeug.datastructures import CombinedMultiDict
-from app.forms import RegisterForm, LoginForm, SearchForm, PostForm, DeleteAccForm, LogOutForm, LoadFeedForm, UpvoteForm
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
