@@ -47,19 +47,28 @@ with app.app_context():
     db.create_all()
 
 
-app.route("/register", methods=["POST"])
-def register():
+def get_credentials():
     data = request.get_json()
 
     email = data.get("email")
     password = data.get("password")
 
-    if email is None or password is None:
-        return jsonify({"message": "Missing arguments"}), 400
+    return email, password
 
-    user = db.session.execute(
+def get_user(email):
+    return db.session.execute(
         select(User).where(User.email == email)
     ).scalar_one_or_none()
+
+
+@app.route("/register", methods=["POST"])
+def register():
+    email, password = get_credentials()
+
+    if not email or not password:
+        return jsonify({"message": "Missing arguments"}), 400
+
+    user = get_user(email)
 
     if user is not None:
         return jsonify({"message": "User already exists"}), 409
@@ -83,17 +92,12 @@ def register():
 
 @app.route("/login", methods=["POST"])
 def login():
-    data = request.get_json()
-
-    email = data.get("email")
-    password = data.get("password")
+    email, password = get_credentials()
 
     if email is None or password is None:
         return jsonify({"message": "Missing arguments"}), 400
 
-    user = db.session.execute(
-        select(User).where(User.email == email)
-    ).scalar_one_or_none()
+    user = get_user(email)
 
     if user is not None and check_password_hash(user.password_hash, password):
         return jsonify({"message": "Successful login"}), 200
@@ -104,17 +108,12 @@ def login():
 
 @app.route("/delete", methods=["DELETE"])
 def delete():
-    data = request.get_json()
-
-    email = data.get("email")
-    password = data.get("password")
+    email, password = get_credentials()
 
     if email is None or password is None:
         return jsonify({"message": "Missing arguments"}), 400
 
-    user = db.session.execute(
-        select(User).where(User.email == email)
-    ).scalar_one_or_none()
+    user = get_user(email)
 
     if user is None or not check_password_hash(
         user.password_hash, password
