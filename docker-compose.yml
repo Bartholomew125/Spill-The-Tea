@@ -1,11 +1,48 @@
 services:
-  app:
-    build: ./src
+  frontend:
+    build: ./services/frontend
     env_file: ./.env
     ports: 
     - 5000:5000
+
+  images:
+    build: ./services/images
+    env_file: ./.env
     volumes:
-      - ./data:/data
+      - ./services/images/data:/images/data
+
+  posts:
+    build: ./services/posts
+    env_file: ./.env
+    volumes:
+      - ./services/posts/data:/posts/data
+
+  users:
+    build: ./services/users
+    env_file: ./.env
+    volumes:
+      - ./services/users/data:/users/data
+
+  feed:
+    build: ./services/feed
+    env_file: ./.env
+    volumes:
+      - ./services/feed/data:/feed/data
+
+  search:
+    build: ./services/search
+    env_file: ./.env
+
+  voting:
+    build: ./services/voting
+    env_file: ./.env
+    volumes:
+      - ./services/voting/data:/voting/data
 
 volumes:
-  data:
+  images/data:
+  posts/data:
+  users/data:
+  feed/data:
+  voting/data:
+
