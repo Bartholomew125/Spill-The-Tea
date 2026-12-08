@@ -206,11 +206,8 @@ def register():
         if response.status_code == 201:
             return redirect("/login")
 
-        elif response.status_code == 409:
-            errors.append("User already exists")
-
-        else:
-            errors.append("Something went wrong")
+        data = response.json()
+        errors.append(data.get("message", "Something went wrong!"))
 
     return render_template("register.html", form=form, title=title, errors=errors)
 
@@ -248,11 +245,8 @@ def login():
 
             return redirect("/")
 
-        elif response.status_code == 403:
-            errors.append("Incorrect password or email")
-
-        else:
-            errors.append("Could not log in")
+        data = response.json()
+        errors.append(data.get("message", "Something went wrong!"))
 
     return render_template("login.html", form=form, title=title, errors=errors)
 
@@ -336,11 +330,8 @@ def delete_account():
             session.clear()
             return redirect("/login")
 
-        elif response.status_code == 403:
-            errors.append("Incorrect password")
-
-        else:
-            errors.append("Something went wrong, try again")
+        data = response.json()
+        errors.append(data.get("message", "Something went wrong!"))
 
     return render_template("delete_account.html", form=form, title=title, errors=errors)
 
