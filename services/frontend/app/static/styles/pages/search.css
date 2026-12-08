@@ -1,0 +1,71 @@
+@import url("../base.css");
+@import url("../components/form.css");
+
+
+form {
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+}
+
+form #search_bar {
+    flex-grow: 1;
+}
+
+form #type_select {
+    appearance: none;
+    border: var(--border-thickness) solid var(--border-color);
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+}
+
+main {
+    width: 100%;
+    margin: 1em;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    width: 80%;
+    margin: auto;
+}
+
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style */
+#search_results {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: top;
+    align-items: stretch;
+    list-style: none;
+    padding: 0;
+    gap: 1em;
+}
+
+#search_results li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1em;
+    background-color: var(--blur-background-color);
+    border: var(--border-thickness) solid var(--blur-border-color);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+    backdrop-filter: var(--blur-backdrop-filter);
+}
+
+#search_results img {
+    width: 3em;
+    height: 3em;
+    object-fit: cover;
+}
+
+#search_results h1, #search_results h2, #search_results p {
+    margin: 0;
+}
+
+#search_results
