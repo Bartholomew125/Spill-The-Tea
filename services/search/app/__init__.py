@@ -23,5 +23,5 @@ def search(select_type: str):
             "search_users": search_users
         }
     else:
-        return response.json()
+        return response
 

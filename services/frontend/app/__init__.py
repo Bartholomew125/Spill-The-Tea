@@ -79,9 +79,11 @@ def search():
         response = requests.get(f"https://search/{selected_type}?query={query}")
 
         if response.status_code == 200:
-            res = response.json()["result"]
+            data = response.json()
+            res = data["result"]
+            search_users = data["search_users"]
         else:
-            return {"error": "Dummy Error"}, 400
+            return response
 
     return render_template("search.html", form=form, res=res, search_users=search_users)
 
