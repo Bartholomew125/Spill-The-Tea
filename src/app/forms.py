@@ -9,6 +9,7 @@ from wtforms import (
   StringField,
   MultipleFileField,
   TextAreaField,
+  SelectChoice
 )
 from wtforms.validators import InputRequired, Email, Length
 from flask_wtf.file import FileRequired, FileAllowed
@@ -19,7 +20,10 @@ class SearchForm(Form):
     search_bar = SearchField(render_kw={"placeholder": "Search"}, 
         validators = [InputRequired("A search query is required to search")]
     )
-    type_select = SelectField(choices=[("posts", "Posts"), ("users", "Users")])
+    type_select = SelectField(choices=[
+        SelectChoice("posts", "Posts"), 
+        SelectChoice("users", "Users")
+    ])
 
 
 class PostForm(Form):
