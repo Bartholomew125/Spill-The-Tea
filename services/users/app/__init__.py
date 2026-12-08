@@ -100,3 +100,29 @@ def login():
 
     else:
         return jsonify({"message": "Incorrect password or email"}), 401
+
+
+@app.route("/delete", methods=["DELETE"])
+def delete():
+    data = request.get_json()
+
+    email = data.get("email")
+    password = data.get("password")
+
+    if email is None or password is None:
+        return jsonify({"message": "Missing arguments"}), 400
+
+    user = db.session.execute(
+        select(User).where(User.email == email)
+    ).scalar_one_or_none()
+
+    if user is None or not check_password_hash(
+        user.password_hash, password
+    ):
+        return jsonify({"message": "Incorrect password or email"}), 401
+    
+
+    db.session.delete(user)
+    db.session.commit()
+
+    return jsonify({"message": "Account successfully deleted"}), 200
