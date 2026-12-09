@@ -1,13 +1,12 @@
-from flask import Flask, request
+from flask import Flask, jsonify, request
 import requests
 
 app = Flask(__name__)
 
-@app.route("/search/<str:select_type>")
+@app.route("/search/<select_type>")
 def search(select_type: str):
     query = request.args.get("query")
     assert query is not None
-    search_users = False
 
     match select_type:
         case "posts":
@@ -17,11 +16,5 @@ def search(select_type: str):
         case _:
             return {"error": "Unknown search type selected"}, 400
 
-    if response.ok:
-        return {
-            "result": response.json()["result"],
-            "search_users": search_users
-        }
-    else:
-        return response
+    return jsonify(response.json()), response.status_code
 
