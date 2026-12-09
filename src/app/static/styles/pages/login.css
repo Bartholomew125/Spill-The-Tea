@@ -1,8 +1,0 @@
-@import url("../base.css");
-@import url("../components/form.css");
-
-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
