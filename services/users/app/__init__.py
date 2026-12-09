@@ -1,5 +1,4 @@
 import os
-from datetime import timedelta
 
 from flask import Flask, request, jsonify
 from sqlalchemy import String, insert, select
