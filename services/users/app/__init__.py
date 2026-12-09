@@ -124,4 +124,7 @@ def delete():
     db.session.delete(user)
     db.session.commit()
 
+    #TODO: After delete we can send a request to the post microservie
+    # This way we can also delete all posts created by this user
+
     return jsonify({"message": "Account successfully deleted"}), 200
