@@ -39,9 +39,8 @@ def login_required(f):
         if user_email is None:
             return redirect("/login")
 
-        user = db.session.execute(
-            select(User).where(User.email == user_email)
-        ).scalar_one_or_none()
+        response = requests.get(f"https://users/{user_email}")
+        user = response.json()
 
         if user is None:
             session.clear()
@@ -69,23 +68,22 @@ def search():
     the corresponding table.
     """
     form = SearchForm(request.form)
-    res = []
+    results = []
     search_users: bool = False
     if request.method == "POST" and form.validate():
         selected_type = str(form.type_select.data)
+        search_users = selected_type == "users"
         query = form.search_bar.data
         assert query is not None
 
         response = requests.get(f"https://search/{selected_type}?query={query}")
 
         if response.status_code == 200:
-            data = response.json()
-            res = data["result"]
-            search_users = data["search_users"]
+            results = response.json()
         else:
             return response
 
-    return render_template("search.html", form=form, res=res, search_users=search_users)
+    return render_template("search.html", form=form, results=results, search_users=search_users)
 
 
 @app.route("/feed", methods=["GET", "POST"])
@@ -101,12 +99,12 @@ def feed():
 
     if request.method == "POST" and form.validate():
         user = session.get("user_email") if session.get("user_email") else "null"
-        response = requests.get(f"https://feed?user={user}&page=0")
+        response = requests.get(f"https://feed/{user}?page=0")
 
         if not response.ok:
             return response
         
-        posts = response.json()["result"]
+        posts = response.json()
 
     return render_template("feed.html", form=form, posts=posts)
 
@@ -193,8 +191,7 @@ def register():
         if response.status_code == 201:
             return redirect("/login")
 
-        data = response.json()
-        errors.append(data.get("message", "Something went wrong!"))
+        errors.append(response.json().get("error"))
 
     return render_template("register.html", form=form, title=title, errors=errors)
 

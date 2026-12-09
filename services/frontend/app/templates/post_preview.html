@@ -1,16 +1,16 @@
-<a href="/post/{{ post.id }}">
+<a href="/post/{{ post['id'] }}">
     <div class="preview_post">
-        <img src="{{ image_path }}" alt="">
+        <img src="{{ post["image_path"] }}" alt="">
         <div class="content">
             <div class="header">
-                <h1>{{ post.title }}</h2>
-                <h2>{{ creator }}</h2>
+                <h1>{{ post["title"] }}</h2>
+                <h2>{{ post["creator"] }}</h2>
             </div>
             <p>
-                {{ post.description[:250] }}...
+                {{ post["description"][:250] }}...
             </p>
             <div class="upvotes">
-                {{ post.upvotes }} Upvotes
+                {{ post["upvotes"] }} Upvotes
             </div>
         </div>
     </div>

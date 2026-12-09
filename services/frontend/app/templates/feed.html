@@ -8,7 +8,7 @@
         {% include 'navigation_menu.html' %}
     </header>
     <main>
-        {% for post, creator, image_path in posts %}
+        {% for post in posts %}
             {% include 'post_preview.html' %}
         {% endfor %}
         <form action="" method="post">

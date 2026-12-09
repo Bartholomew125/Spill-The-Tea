@@ -11,19 +11,19 @@
     </form>
     <ol id="search_results">
     {% if search_users %}
-        {% for display_name, biography in res %}
+        {% for res in results %}
         <li>
-            <h1>{{ display_name }}</h1>
-            <p>{{ biography }}</p>
+            <h1>{{ res["display_name"] }}</h1>
+            <p>{{ res["biography"] }}</p>
         </li>    
         {% endfor %}
     {% else %}
-        {% for image_path, title, creator, description in res %}
+        {% for res in results %}
         <li>
-            <img src="{{ image_path }}">
-            <h1>{{ title }}</h1>
-            <h2>{{ creator }}</h2>
-            <p>{{ description }}</p>
+            <img src="{{ res["image_path"] }}">
+            <h1>{{ res["title"] }}</h1>
+            <h2>{{ res["creator"] }}</h2>
+            <p>{{ res["description"] }}</p>
         </li>    
         {% endfor %}
     {% endif %}
