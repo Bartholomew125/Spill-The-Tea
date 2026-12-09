@@ -9,29 +9,11 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 
 
-class Base(DeclarativeBase): ...
-
 
 app = Flask(__name__)
-
-# Encryption
-# app.config["SECRET_KEY"] = os.environ["FLASK_SECRET_KEY"]
-
-app.config["SECRET_KEY"] = "Super Secret"
-
-# Session cookie parameters and security
-# The first 3 are from slides
-app.config['SESSION_COOKIE_SECURE'] = True
-app.config['SESSION_COOKIE_HTTPONLY'] = True
-app.config['SESSION_COOKIE_SAMESITE'] = 'Strict' # CSRF mitigation
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
-
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
-app.config["IMAGES_FOLDER"] = os.getenv("DATA_URL") + "/post_images"
 
-# All images are currently saved locally in the following directory
-os.makedirs(app.config["IMAGES_FOLDER"], exist_ok=True)
-
+class Base(DeclarativeBase): ...
 db = SQLAlchemy(app, model_class=Base)
 
 
@@ -42,6 +24,7 @@ class User(db.Model):
     password_hash: Mapped[str] = mapped_column(String(128)) # Depends on hashing algorithm.
     display_name:  Mapped[str] = mapped_column(String(32))
     biography:     Mapped[str] = mapped_column(String(1024))
+
 
 with app.app_context():
     db.create_all()
@@ -66,44 +49,50 @@ def register():
     email, password = get_credentials()
 
     if not email or not password:
-        return jsonify({"message": "Missing arguments"}), 400
+        return jsonify({"error": "Missing arguments"}), 400
 
     user = get_user(email)
 
     if user is not None:
-        return jsonify({"message": "User already exists"}), 409
+        return jsonify({"error": "User already exists"}), 409
 
     password_hash = generate_password_hash(password)
+
+    display_name = "Distinguished Tea Enjoyer"
 
     db.session.execute(
         insert(User).values(
             {
                 "email": email,
                 "password_hash": password_hash,
-                "display_name": "Distinguished Tea Enjoyer",
+                "display_name": display_name,
                 "biography": ""
             }
         )
     )
 
     db.session.commit()
-    return jsonify({"message": "User created"}), 201
+
+    return jsonify({
+        "email": email,
+        "display_name": display_name,
+        "biography": ""
+    }), 201
 
 
 @app.route("/login", methods=["POST"])
 def login():
     email, password = get_credentials()
 
-    if email is None or password is None:
-        return jsonify({"message": "Missing arguments"}), 400
+    if email is None or password is None :
+        return jsonify({"error": "Missing arguments"}), 400
 
     user = get_user(email)
 
-    if user is not None and check_password_hash(user.password_hash, password):
-        return jsonify({"message": "Successful login"}), 200
+    if user is None or not check_password_hash(user.password_hash, password):
+        return jsonify({"error": "Incorrect password or email"}), 401
 
-    else:
-        return jsonify({"message": "Incorrect password or email"}), 401
+    return 200
 
 
 @app.route("/delete", methods=["DELETE"])
@@ -111,14 +100,12 @@ def delete():
     email, password = get_credentials()
 
     if email is None or password is None:
-        return jsonify({"message": "Missing arguments"}), 400
+        return jsonify({"error": "Missing arguments"}), 400
 
     user = get_user(email)
 
-    if user is None or not check_password_hash(
-        user.password_hash, password
-    ):
-        return jsonify({"message": "Incorrect password or email"}), 401
+    if user is None or not check_password_hash(user.password_hash, password):
+        return jsonify({"error": "Incorrect password or email"}), 401
     
 
     db.session.delete(user)
@@ -127,4 +114,4 @@ def delete():
     #TODO: After delete we can send a request to the post microservie
     # This way we can also delete all posts created by this user
 
-    return jsonify({"message": "Account successfully deleted"}), 200
+    return 200
