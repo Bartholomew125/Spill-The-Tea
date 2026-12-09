@@ -1,13 +1,18 @@
+import os
 import random
 from typing import Any
 
-from flask import Flask, request
+from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 import requests
-from sqlalchemy import PrimaryKeyConstraint, insert, select
+from sqlalchemy import PrimaryKeyConstraint, String, insert, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+
 app = Flask(__name__)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+
 
 class Base(DeclarativeBase): ...
 db = SQLAlchemy(app, model_class=Base)
@@ -16,44 +21,48 @@ db = SQLAlchemy(app, model_class=Base)
 class UserSeenPost(db.Model):
     __tablename__ = "user_seen_post"
     __table_args__ = (
-        PrimaryKeyConstraint("user_email", "post_id")
+        PrimaryKeyConstraint("user_email", "post_id"),
     )
 
     user_email: Mapped[str] = mapped_column(String(32))
     post_id:    Mapped[int] = mapped_column()
 
 
-@app.route("/feed/<str:user>")
+with app.app_context():
+    db.create_all()
+
+
+@app.route("/feed/<user>")
 def feed(user: str):
     page = request.args.get("page")
+    page = page if page else 1
 
-    seen_ids = db.session.execute(
-        select(UserSeenPost.post_id)
-        .where(UserSeenPost.user_email == user)
-    ).scalars().all()
-    seen_ids = tuple(map(str, seen_ids))
+    if user == "null":
+        response = requests.get(f"https://posts?page={page}&per_page=1")
+        result = response.json()
 
-    response = requests.get(f"https://posts?page={page}&per_page=1&filter=id not in {seen_ids}")
+    else:
+        seen_ids = db.session.execute(
+            select(UserSeenPost.post_id)
+            .where(UserSeenPost.user_email == user)
+        ).scalars().all()
+        seen_ids = tuple(seen_ids)
 
-    if not response.ok:
-        return response
+        response = requests.get(f"https://posts?page={page}&per_page=1&filter=id not in {seen_ids}")
 
-    result: list[dict[str, Any]] = response.json()["result"]
-    random.shuffle(result)
+        result: list[dict[str, Any]] = response.json()
+        random.shuffle(result)
 
-    new_ids: list[int] = [post["id"] for post in result]
+        new_ids: list[int] = [post["id"] for post in result]
 
-    db.session.execute(
-        insert(UserSeenPost)
-        .values({
-            "user_email": user,
-            "post_id": new_ids
-        })
-    )
+        for new_id in new_ids:
+            db.session.execute(
+                insert(UserSeenPost)
+                .values({
+                    "user_email": user,
+                    "post_id": new_id
+                })
+            )
+        db.session.commit()
 
-    db.session.commit()
-
-    return {
-        "result": result
-    }
-
+    return jsonify(result), response.status_code
