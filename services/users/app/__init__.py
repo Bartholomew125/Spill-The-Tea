@@ -123,3 +123,36 @@ def delete():
     # This way we can also delete all posts created by this user
 
     return jsonify({"success": "User was successfully deleted"}), 200
+
+
+@app.route("/", methods=["GET"])
+def get_users():
+    query = request.args.get("query")
+    query = query if query else ""
+    
+    results = db.session.execute(
+        select(User.display_name, User.biography)
+        .where(User.display_name.like(f"%{query}%")
+               | User.biography.like(f"%{query}%"))
+    ).all()
+
+    results = [
+        {
+            "display_name": display_name,
+            "biography": biography
+        }
+        for display_name, biography in results
+    ]
+
+    return jsonify(results), 200
+
+
+
+
+
+
+
+
+
+
+
