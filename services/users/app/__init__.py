@@ -4,13 +4,20 @@ from flask import Flask, request, jsonify
 from sqlalchemy import String, insert, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
 
-
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    storage_uri="memory://"
+)
 
 class Base(DeclarativeBase): ...
 db = SQLAlchemy(app, model_class=Base)
@@ -36,6 +43,7 @@ def get_credentials():
     password = data.get("password")
 
     return email, password
+
 
 def get_user(email):
     return db.session.execute(
@@ -80,6 +88,7 @@ def register():
 
 
 @app.route("/login", methods=["POST"])
+@limiter.limit("10 per minute")
 def login():
     email, password = get_credentials()
 
@@ -91,7 +100,7 @@ def login():
     if user is None or not check_password_hash(user.password_hash, password):
         return jsonify({"error": "Incorrect password or email"}), 401
 
-    return 200
+    return jsonify({"success": "Login was successful"}), 200
 
 
 @app.route("/delete", methods=["DELETE"])
@@ -113,4 +122,4 @@ def delete():
     #TODO: After delete we can send a request to the post microservie
     # This way we can also delete all posts created by this user
 
-    return 200
+    return jsonify({"success": "User was successfully deleted"}), 200
