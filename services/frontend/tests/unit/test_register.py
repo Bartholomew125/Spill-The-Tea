@@ -38,8 +38,6 @@ def test_register_post_existing_user(client: FlaskClient, mock: Mocker):
         "password": PASSWORD,
     })
 
-    print(response)
-
     assert response.status_code == 200
     assert response.request.path == "/register"
     assert b"User Exists" in response.data

@@ -37,7 +37,6 @@ def mock():
 @pytest.fixture(autouse=True)
 def db(app: Flask):
     with app.app_context():
-        print(DB.engine.url, DB.engine.pool, flush=True)
         DB.create_all()
         yield DB
         DB.session.remove()
