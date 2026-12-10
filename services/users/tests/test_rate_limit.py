@@ -18,3 +18,5 @@ def test_login_rate_limit(client: FlaskClient):
 
     response = _try_login_with_wrong_credentials(client)
     assert response.status_code == 429
+
+
