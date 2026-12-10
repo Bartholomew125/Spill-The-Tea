@@ -121,48 +121,36 @@ def create_post():
     
     form = PostForm(CombinedMultiDict([request.form, request.files]))
     title = "Create post"
-    errors = []
     supported_formats = ["jpg", "jpeg", "png", "webp"]
 
     if request.method == "POST" and form.validate():
-        post_title = form.title.data
-        post_description = form.description.data
         images = request.files.getlist(form.images.name)
 
         # The form already enforced this
         # The assertions are just for pylance
-        assert post_title is not None
-        assert post_description is not None
+        assert form.title.data is not None
+        assert form.description.data is not None
         assert len(images)
 
-        if not errors:
-            new_post = Post()
-            new_post.user_email = user_email
-            new_post.title = post_title
-            new_post.description = post_description
+        post_response = requests.post("https://posts/create", json={
+                                "post_title": form.title.data,
+                                "post_description": form.description.data,
+                                "user_email" : user_email
+                                })
+        post_id = post_response.json()["post_id"]
+        image_response = requests.post("https://images/upload", data=
+                                       {"user_email": user_email,
+                                        "post_id": post_id
+                                        }, 
+                                        files = [
+                                            ("images", (image.filename, image.stream, image.mimetype)) # This differs from our monolith since the images are local to the service, so send name, data and type
+                                            for image in images
+                                        ])
 
-            db.session.add(new_post)
-            db.session.flush()
+        return redirect(f"/post/{post_id}")
+        
 
-
-            for i, image in enumerate(images, start=1):
-                assert image.filename is not None
-                image_path = f"{user_email}/{new_post.id}/{i}"
-                absolute_path = str(app.config["IMAGES_FOLDER"]) + "/" + image_path
-                directory = os.path.dirname(absolute_path)
-                os.makedirs(directory, exist_ok=True)
-                image.save(absolute_path)
-
-                new_image = PostImage()
-                new_image.post_id = new_post.id
-                new_image.image_path = image_path
-
-                db.session.add(new_image)
-
-            db.session.commit()
-            return redirect(f"/post/{new_post.id}")
-
-    return render_template("create_post.html", form=form, title=title, errors=errors)
+    return render_template("create_post.html", form=form, title=title)
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -246,24 +234,27 @@ def get_post(id: int):
     Retrieves and displays a specific post along with its creator's information.
     Returns an error if the requested post does not exist.
     """
-    post = db.session.get(Post, id)
-    if not post:
-        return {"error": "Post not found"}, 404
-    user = db.session.get(User, post.user_email)
-    creator = user.display_name if user else "Unknown User"
-    images = db.session.execute(
-        select(PostImage.image_path)
-        .join(Post, Post.id == PostImage.post_id)
-        .where(Post.id == post.id)
-    ).scalars().all()
 
-    images = [
-        url_for("image", image_path=image_path)
-        for image_path in images
-    ]
+    post_response = requests.get(f"https:///posts/{id}")
+    if not post_response.ok:
+        return post_response
+    
+    images_response = requests.get(f"https:///images/{id}")
+    if not images_response.ok:
+        return images_response
 
+    creator_response = requests.get("https://users/display_name", 
+                                    json={
+                                        "user_email": post_response.json()["user_email"]
+                                    })
+    
+    post = post_response.json()["post"]
+    images = images_response.json()["images"]
+    if creator_response.status_code == 404:
+        creator = "Unknown User"
+    else:
+        creator = creator_response.json()
     form = UpvoteForm()
-
     return render_template("post.html", post=post, creator=creator, images=images, form=form)
 
 
@@ -322,24 +313,17 @@ def delete_account():
 @app.route("/post/<post_id>/upvote", methods=["POST"])
 @login_required
 def upvote(post_id):
-    user_email = session.get("user_email")
+    email = session.get("user_email")
 
-    existing_vote = db.session.execute(
-        select(UserUpvotes)
-        .where(UserUpvotes.post_id == post_id)
-        .where(UserUpvotes.user_email == user_email)
-    ).scalar_one_or_none()
+    response = requests.post(
+                "https://posts/voting",
+                json = {
+                    "user_email": email,
+                    "post_id": post_id
+                }
+            )
 
-    if not existing_vote:
-        db.session.execute(
-            update(Post)
-            .where(Post.id == post_id)
-            .values(upvotes=Post.upvotes + 1)
-        )
-        db.session.execute(
-            insert(UserUpvotes)
-            .values(user_email=user_email, post_id=post_id)
-        )
-        db.session.commit()
-
-    return redirect(f"/post/{post_id}?has_voted=1")
+    if response.ok:
+        return redirect(f"/post/{post_id}?has_voted=1")
+    
+    return response
