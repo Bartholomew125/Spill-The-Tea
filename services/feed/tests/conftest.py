@@ -4,7 +4,7 @@
 from flask import Flask
 import requests_mock
 
-from app import app as APP
+from app import app as APP, db as DB
 import pytest
 
 EMAIL = "test@gmail.com"
@@ -30,3 +30,16 @@ def runner(app: Flask):
 def mock():
     with requests_mock.Mocker() as m:
         yield m
+
+# When commiting to databases, it persists across multiple tests, since the
+# connection is not closed. With this fixture it creates the database before
+# each test, and drops it again after.
+@pytest.fixture(autouse=True)
+def db(app: Flask):
+    with app.app_context():
+        print(DB.engine.url, DB.engine.pool, flush=True)
+        DB.create_all()
+        yield DB
+        DB.session.remove()
+        DB.drop_all()
+
