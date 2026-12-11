@@ -51,7 +51,7 @@ def get_user(email):
     ).scalar_one_or_none()
 
 
-@app.route("/register", methods=["POST"])
+@app.route("/", methods=["POST"])
 def register():
     email, password = get_credentials()
 
@@ -87,7 +87,7 @@ def register():
     }), 201
 
 
-@app.route("/login", methods=["POST"])
+@app.route("/", methods=["PUSH"])
 @limiter.limit("10 per minute")
 def login():
     email, password = get_credentials()
@@ -103,7 +103,7 @@ def login():
     return jsonify({"success": "Login was successful"}), 200
 
 
-@app.route("/delete", methods=["DELETE"])
+@app.route("/", methods=["DELETE"])
 def delete():
     email, password = get_credentials()
 
