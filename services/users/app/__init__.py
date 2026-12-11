@@ -87,7 +87,7 @@ def register():
     }), 201
 
 
-@app.route("/", methods=["PUSH"])
+@app.route("/", methods=["PUT"]) # Because loggin in is idempotent
 @limiter.limit("10 per minute")
 def login():
     email, password = get_credentials()

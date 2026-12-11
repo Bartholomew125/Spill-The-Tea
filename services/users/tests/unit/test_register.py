@@ -5,7 +5,7 @@ from tests.conftest import EMAIL, PASSWORD
 
 
 def test_register_post_valid(client: FlaskClient):
-    response = client.post("/register", json={
+    response = client.post("/", json={
         "email": EMAIL,
         "password": PASSWORD
     })
@@ -18,7 +18,7 @@ def test_register_post_valid(client: FlaskClient):
     
 
 def test_register_post_missing_arguments(client: FlaskClient):
-    response = client.post("/register", json={
+    response = client.post("/", json={
         "password": PASSWORD
     })
 
@@ -31,7 +31,7 @@ def test_register_post_missing_arguments(client: FlaskClient):
 def test_register_post_user_exists(client: FlaskClient):
     test_register_post_valid(client)
 
-    response = client.post("/register", json={
+    response = client.post("/", json={
         "email": EMAIL,
         "password": PASSWORD
     })

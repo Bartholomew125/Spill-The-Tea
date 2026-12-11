@@ -16,7 +16,7 @@ def test_delete_valid(db: SQLAlchemy, client: FlaskClient):
     db.session.add(user)
     db.session.commit()
 
-    response = client.delete("/delete", json={
+    response = client.delete("/", json={
         "email": EMAIL,
         "password": PASSWORD
     })
@@ -36,7 +36,7 @@ def test_delete_missing_arguments(db: SQLAlchemy, client: FlaskClient):
     db.session.add(user)
     db.session.commit()
 
-    response = client.delete("/delete", json={
+    response = client.delete("/", json={
         "password": PASSWORD
     })
 
@@ -55,7 +55,7 @@ def test_delete_valid_incorrect_credentials(db: SQLAlchemy, client: FlaskClient)
     db.session.add(user)
     db.session.commit()
 
-    response = client.delete("/delete", json={
+    response = client.delete("/", json={
         "email": EMAIL,
         "password": "wrong password"
     })
@@ -67,7 +67,7 @@ def test_delete_valid_incorrect_credentials(db: SQLAlchemy, client: FlaskClient)
 
 
 def test_delete_invalid(client: FlaskClient):
-    response = client.delete("/delete", json={
+    response = client.delete("/", json={
         "email": EMAIL,
         "password": PASSWORD
     })

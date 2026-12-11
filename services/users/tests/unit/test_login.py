@@ -15,7 +15,7 @@ def test_login_post_valid(db: SQLAlchemy, client: FlaskClient):
     db.session.add(user)
     db.session.commit()
 
-    response = client.post("/login", json={
+    response = client.put("/", json={
         "email": EMAIL,
         "password": PASSWORD
     })
@@ -35,7 +35,7 @@ def test_login_post_valid_missing_arguments(db: SQLAlchemy, client: FlaskClient)
     db.session.add(user)
     db.session.commit()
 
-    response = client.post("/login", json={
+    response = client.put("/", json={
         "password": PASSWORD
     })
 
@@ -54,7 +54,7 @@ def test_login_post_valid_incorrect_credentials(db: SQLAlchemy, client: FlaskCli
     db.session.add(user)
     db.session.commit()
 
-    response = client.post("/login", json={
+    response = client.put("/", json={
         "email": EMAIL,
         "password": "wrong password" 
     })
@@ -66,7 +66,7 @@ def test_login_post_valid_incorrect_credentials(db: SQLAlchemy, client: FlaskCli
 
 
 def test_login_post_invalid(client: FlaskClient):
-    response = client.post("/login", json={
+    response = client.put("/", json={
         "email": EMAIL,
         "password": PASSWORD 
     })

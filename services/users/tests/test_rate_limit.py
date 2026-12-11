@@ -5,7 +5,7 @@ from werkzeug.test import TestResponse
 
 
 def _try_login_with_wrong_credentials(client: FlaskClient) -> TestResponse:
-    return client.post("/login", json={
+    return client.put("/", json={
         "email": "wrong@email.com",
         "password": "wrong password"
     })
