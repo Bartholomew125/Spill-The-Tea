@@ -181,7 +181,7 @@ def register():
         password = form.password.data
 
         response = requests.post(
-            "https://users/register",
+            "https://users",
             json={
                 "email": email,
                 "password": password,
@@ -212,8 +212,8 @@ def login():
         password = form.password.data
         assert password is not None
 
-        response = requests.post(
-            "https://users/login",
+        response = requests.put(
+            "https://users",
             json = {
                 "email": email,
                 "password": password,
@@ -303,7 +303,7 @@ def delete_account():
         assert password is not None
 
         response = requests.delete(
-            "https://users/delete",
+            "https://users",
             json = {
                 "email": email,
                 "password": password
