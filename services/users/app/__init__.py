@@ -146,13 +146,15 @@ def get_users():
 
     return jsonify(results), 200
 
+@app.route("/display_name")
+def get_display_name():
+    email = request.json()["user_email"]
+    display_name = db.session.execute(
+        select(User.display_name)
+        .where(User.email == email)
+    ).scalar_one_or_none()
 
-
-
-
-
-
-
-
-
-
+    if display_name is None:
+        return jsonify({"error": "User not found"}), 404
+    
+    return jsonify(display_name), 200 
