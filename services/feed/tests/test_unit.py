@@ -9,7 +9,7 @@ def test_feed_new_null_user(db: SQLAlchemy, client: FlaskClient, mock: Mocker):
     # Arrange
     user = "null"
     mock.get(
-        f"https://posts?page=1&per_page=1", 
+        f"http://posts:5000?page=1&per_page=1", 
         status_code=200,
         json=[{"id": 1}]
     )
@@ -39,7 +39,7 @@ def test_feed_revisiting_user(db: SQLAlchemy, client: FlaskClient, mock: Mocker)
     )
     db.session.commit()
     mock.get(
-        f"https://posts?page=1&per_page=1&filter=id not in (1,)", 
+        f"http://posts:5000?page=1&per_page=1&filter=id not in (1,)", 
         status_code=200,
         json=[{"id": 2,}]
     )

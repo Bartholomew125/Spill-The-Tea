@@ -68,8 +68,7 @@ def create_post():
 @app.route("/voting", methods=["POST"])
 def upvote():
     data = request.get_json()
-    response = requests.post("https://voting/upvote", 
-                             json=data)
+    response = requests.post("http://voting:5000/upvote", json=data)
 
     post_id = data["post_id"]
 

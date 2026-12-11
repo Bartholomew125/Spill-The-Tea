@@ -38,7 +38,7 @@ def feed(user: str):
     page = page if page else 1
 
     if user == "null":
-        response = requests.get(f"https://posts?page={page}&per_page=1")
+        response = requests.get(f"http://posts:5000?page={page}&per_page=1")
         result = response.json()
 
     else:
@@ -48,7 +48,7 @@ def feed(user: str):
         ).scalars().all()
         seen_ids = tuple(seen_ids)
 
-        response = requests.get(f"https://posts?page={page}&per_page=1&filter=id not in {seen_ids}")
+        response = requests.get(f"http://posts:5000?page={page}&per_page=1&filter=id not in {seen_ids}")
 
         result: list[dict[str, Any]] = response.json()
         random.shuffle(result)

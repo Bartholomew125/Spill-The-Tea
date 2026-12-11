@@ -12,7 +12,7 @@ def test_feed_get(client: FlaskClient):
 
 def test_feed_post_visitor(client: FlaskClient, mock: Mocker):
     # Arrange
-    mock.get("https://feed/null?page=0",
+    mock.get("http://feed:5000/null?page=0",
         status_code=200,
         json=[
             {
@@ -37,7 +37,7 @@ def test_feed_post_visitor(client: FlaskClient, mock: Mocker):
 
 def test_feed_post_user(logged_in_client: FlaskClient, mock: Mocker):
     # Arrange
-    mock.get(f"https://feed/{EMAIL}?page=0",
+    mock.get(f"http://feed:5000/{EMAIL}?page=0",
         status_code=200,
         json=[
             {

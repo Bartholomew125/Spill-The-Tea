@@ -11,7 +11,7 @@ def test_search_get(client: FlaskClient):
 def test_search_post_users(client: FlaskClient, mock: Mocker):
     # Arrange
     query = "bob"
-    mock.get(f"https://search/users?query={query}",
+    mock.get(f"http://search:5000/users?query={query}",
         status_code=200,
         json=[
             {
@@ -34,7 +34,7 @@ def test_search_post_users(client: FlaskClient, mock: Mocker):
 def test_search_post_posts(client: FlaskClient, mock: Mocker):
     # Arrange
     query = "earl grey"
-    mock.get(f"https://search/posts?query={query}",
+    mock.get(f"http://search:5000/posts?query={query}",
         status_code=200,
         json=[
             {

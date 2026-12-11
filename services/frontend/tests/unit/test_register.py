@@ -11,7 +11,7 @@ def test_register_get(client: FlaskClient):
     assert b"Create Account" in response.data
 
 def test_register_post_new_user(client: FlaskClient, mock: Mocker):
-    mock.post("https://users/register", status_code=201)
+    mock.post("http://users:5000", status_code=201)
 
     response = client.post("/register", data={
         "email": EMAIL,
@@ -25,8 +25,7 @@ def test_register_post_new_user(client: FlaskClient, mock: Mocker):
     assert response.history[0].status_code == 302
 
 def test_register_post_existing_user(client: FlaskClient, mock: Mocker):
-    mock.post(
-        "https://users/register", 
+    mock.post("http://users:5000", 
         status_code=409,
         json={
             "error": "User Exists",

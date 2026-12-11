@@ -30,7 +30,7 @@ def runner(app: Flask):
 
 @pytest.fixture
 def logged_in_client(client: FlaskClient, mock: Mocker):
-    mock.get(f"https://users/{EMAIL}", json={
+    mock.get(f"http://users:5000/{EMAIL}", json={
         "email": EMAIL,
         "display_name": "Distinguished Tea Enjoyer",
         "biography": ""

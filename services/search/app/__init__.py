@@ -10,9 +10,9 @@ def search(select_type: str):
 
     match select_type:
         case "posts":
-            response = requests.get(f"https://posts?query={query}")
+            response = requests.get(f"http://posts:5000?query={query}")
         case "users":
-            response = requests.get(f"https://users?query={query}")
+            response = requests.get(f"http://users:5000?query={query}")
         case _:
             return {"error": "Unknown search type selected"}, 400
 

@@ -5,8 +5,7 @@ from requests_mock import Mocker
 def test_search_posts(client: FlaskClient, mock: Mocker):
     # Arrange
     query = "test"
-    mock.get(
-        f"https://posts?query={query}", 
+    mock.get(f"http://posts:5000?query={query}", 
         status_code=200,
         json=[{"id": 1,}]
     )
@@ -21,8 +20,7 @@ def test_search_posts(client: FlaskClient, mock: Mocker):
 def test_search_users(client: FlaskClient, mock: Mocker):
     # Arrange
     query = "test"
-    mock.get(
-        f"https://users?query={query}", 
+    mock.get(f"http://users:5000?query={query}", 
         status_code=200,
         json=[{"email": "test@test.com"}]
     )

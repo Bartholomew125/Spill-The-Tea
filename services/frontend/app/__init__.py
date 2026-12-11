@@ -133,19 +133,20 @@ def create_post():
         assert len(images)
 
         post_response = requests.post("http://posts:5000/create", json={
-                                "post_title": form.title.data,
-                                "post_description": form.description.data,
-                                "user_email" : user_email
-                                })
+            "post_title": form.title.data,
+            "post_description": form.description.data,
+            "user_email" : user_email
+        })
         post_id = post_response.json()["post_id"]
-        image_response = requests.post("http://images:5000/upload", data=
-                                       {"user_email": user_email,
-                                        "post_id": post_id
-                                        }, 
-                                        files = [
-                                            ("images", (image.filename, image.stream, image.mimetype)) # This differs from our monolith since the images are local to the service, so send name, data and type
-                                            for image in images
-                                        ])
+        image_response = requests.post("https://images/upload", data={
+            "user_email": user_email,
+            "post_id": post_id
+        }, files = [
+            # This differs from our monolith since the images are local to the
+            # service, so send name, data and type
+            ("images", (image.filename, image.stream, image.mimetype))
+            for image in images
+        ])
 
         return redirect(f"/post/{post_id}")
         
@@ -168,13 +169,10 @@ def register():
         email = form.email.data
         password = form.password.data
 
-        response = requests.post(
-            "http://users:5000",
-            json={
-                "email": email,
-                "password": password,
-            }
-        )
+        response = requests.post("http://users:5000", json={
+            "email": email,
+            "password": password,
+        })
 
         if response.status_code == 201:
             return redirect("/login")
@@ -200,13 +198,10 @@ def login():
         password = form.password.data
         assert password is not None
 
-        response = requests.put(
-            "http://user:5000",
-            json = {
-                "email": email,
-                "password": password,
-            }
-        )
+        response = requests.put("http://users:5000", json = {
+            "email": email,
+            "password": password,
+        })
 
         if response.status_code == 201:
             session.clear()
@@ -243,10 +238,9 @@ def get_post(id: int):
     if not images_response.ok:
         return images_response
 
-    creator_response = requests.get("http://users:5000/display_name", 
-                                    json={
-                                        "user_email": post_response.json()["user_email"]
-                                    })
+    creator_response = requests.get("http://users:5000/display_name", json={
+        "user_email": post_response.json()["user_email"]
+    })
     
     post = post_response.json()["post"]
     images = images_response.json()["images"]
@@ -293,13 +287,10 @@ def delete_account():
         password = form.password.data
         assert password is not None
 
-        response = requests.delete(
-            "http://users:5000",
-            json = {
-                "email": email,
-                "password": password
-            }
-        )
+        response = requests.delete("http://users:5000", json = {
+            "email": email,
+            "password": password
+        })
 
         if response.status_code == 200:
             session.clear()
@@ -315,13 +306,10 @@ def delete_account():
 def upvote(post_id):
     email = session.get("user_email")
 
-    response = requests.post(
-                "http://posts:5000/voting",
-                json = {
-                    "user_email": email,
-                    "post_id": post_id
-                }
-            )
+    response = requests.post("http://posts:5000/voting", json = {
+        "user_email": email,
+        "post_id": post_id
+    })
 
     if response.ok:
         return redirect(f"/post/{post_id}?has_voted=1")
