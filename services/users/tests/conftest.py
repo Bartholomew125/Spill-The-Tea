@@ -2,12 +2,9 @@
 # https://sqlite.org/inmemorydb.html
 # Use DATABASE_URL="sqlite:///:memory:" DATA_URL="./data" python -m pytest
 from flask import Flask
-from flask.testing import FlaskClient
-from flask_sqlalchemy import SQLAlchemy
 from requests_mock import Mocker
-from werkzeug.security import generate_password_hash
 
-from app import User, app as APP, db as DB
+from app import app as APP, db as DB, limiter as LIMITER
 import pytest
 
 EMAIL = "test@gmail.com"
@@ -46,3 +43,13 @@ def db(app: Flask):
         DB.session.remove()
         DB.drop_all()
 
+
+@pytest.fixture()
+def limiter():
+    yield LIMITER
+
+@pytest.fixture(autouse=True)
+def no_rate_limit():
+    LIMITER.enabled = False
+    yield 
+    LIMITER.enabled = True
