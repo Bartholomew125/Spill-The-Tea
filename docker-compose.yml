@@ -9,25 +9,25 @@ services:
     build: ./services/images
     env_file: ./.env
     volumes:
-      - ./services/images/data:/images/data
+      - ./services/images/data:/data
 
   posts:
     build: ./services/posts
     env_file: ./.env
     volumes:
-      - ./services/posts/data:/posts/data
+      - ./services/posts/data:/data
 
   users:
     build: ./services/users
     env_file: ./.env
     volumes:
-      - ./services/users/data:/users/data
+      - ./services/users/data:/data
 
   feed:
     build: ./services/feed
     env_file: ./.env
     volumes:
-      - ./services/feed/data:/feed/data
+      - ./services/feed/data:/data
 
   search:
     build: ./services/search
@@ -37,12 +37,4 @@ services:
     build: ./services/voting
     env_file: ./.env
     volumes:
-      - ./services/voting/data:/voting/data
-
-volumes:
-  images/data:
-  posts/data:
-  users/data:
-  feed/data:
-  voting/data:
-
+      - ./services/voting/data:/data
