@@ -39,7 +39,7 @@ def login_required(f):
         if user_email is None:
             return redirect("/login")
 
-        response = requests.get(f"https://users/{user_email}")
+        response = requests.get(f"http://users:5000/{user_email}")
         user = response.json()
 
         if user is None:
@@ -76,7 +76,7 @@ def search():
         query = form.search_bar.data
         assert query is not None
 
-        response = requests.get(f"https://search/{selected_type}?query={query}")
+        response = requests.get(f"http://search:5000/{selected_type}?query={query}")
 
         if response.status_code == 200:
             results = response.json()
@@ -99,7 +99,7 @@ def feed():
 
     if request.method == "POST" and form.validate():
         user = session.get("user_email") if session.get("user_email") else "null"
-        response = requests.get(f"https://feed/{user}?page=0")
+        response = requests.get(f"http://feed:5000/{user}?page=0")
 
         if not response.ok:
             return response
@@ -132,13 +132,13 @@ def create_post():
         assert form.description.data is not None
         assert len(images)
 
-        post_response = requests.post("https://posts/create", json={
+        post_response = requests.post("http://posts:5000/create", json={
                                 "post_title": form.title.data,
                                 "post_description": form.description.data,
                                 "user_email" : user_email
                                 })
         post_id = post_response.json()["post_id"]
-        image_response = requests.post("https://images/upload", data=
+        image_response = requests.post("http://images:5000/upload", data=
                                        {"user_email": user_email,
                                         "post_id": post_id
                                         }, 
@@ -169,7 +169,7 @@ def register():
         password = form.password.data
 
         response = requests.post(
-            "https://users",
+            "http://users:5000",
             json={
                 "email": email,
                 "password": password,
@@ -201,7 +201,7 @@ def login():
         assert password is not None
 
         response = requests.put(
-            "https://users",
+            "http://user:5000",
             json = {
                 "email": email,
                 "password": password,
@@ -235,15 +235,15 @@ def get_post(id: int):
     Returns an error if the requested post does not exist.
     """
 
-    post_response = requests.get(f"https:///posts/{id}")
+    post_response = requests.get(f"http:///posts:5000/{id}")
     if not post_response.ok:
         return post_response
     
-    images_response = requests.get(f"https:///images/{id}")
+    images_response = requests.get(f"http:///images:5000/{id}")
     if not images_response.ok:
         return images_response
 
-    creator_response = requests.get("https://users/display_name", 
+    creator_response = requests.get("http://users:5000/display_name", 
                                     json={
                                         "user_email": post_response.json()["user_email"]
                                     })
@@ -294,7 +294,7 @@ def delete_account():
         assert password is not None
 
         response = requests.delete(
-            "https://users",
+            "http://users:5000",
             json = {
                 "email": email,
                 "password": password
@@ -316,7 +316,7 @@ def upvote(post_id):
     email = session.get("user_email")
 
     response = requests.post(
-                "https://posts/voting",
+                "http://posts:5000/voting",
                 json = {
                     "user_email": email,
                     "post_id": post_id
