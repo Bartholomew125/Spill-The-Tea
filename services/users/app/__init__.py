@@ -45,7 +45,7 @@ def get_credentials():
     return email, password
 
 
-def get_user(email):
+def _get_user(email):
     return db.session.execute(
         select(User).where(User.email == email)
     ).scalar_one_or_none()
@@ -58,7 +58,7 @@ def register():
     if not email or not password:
         return jsonify({"error": "Missing arguments"}), 400
 
-    user = get_user(email)
+    user = _get_user(email)
 
     if user is not None:
         return jsonify({"error": "User already exists"}), 409
@@ -95,7 +95,7 @@ def login():
     if email is None or password is None :
         return jsonify({"error": "Missing arguments"}), 400
 
-    user = get_user(email)
+    user = _get_user(email)
 
     if user is None or not check_password_hash(user.password_hash, password):
         return jsonify({"error": "Incorrect password or email"}), 401
@@ -110,7 +110,7 @@ def delete():
     if email is None or password is None:
         return jsonify({"error": "Missing arguments"}), 400
 
-    user = get_user(email)
+    user = _get_user(email)
 
     if user is None or not check_password_hash(user.password_hash, password):
         return jsonify({"error": "Incorrect password or email"}), 401
@@ -146,15 +146,14 @@ def get_users():
 
     return jsonify(results), 200
 
-@app.route("/display_name")
-def get_display_name():
-    email = request.json()["user_email"]
-    display_name = db.session.execute(
-        select(User.display_name)
-        .where(User.email == email)
-    ).scalar_one_or_none()
-
-    if display_name is None:
-        return jsonify({"error": "User not found"}), 404
-    
-    return jsonify(display_name), 200 
+@app.route("/<user>")
+def get_user(user: str):
+    u = _get_user(user)
+    if u is None:
+        return {"error": "No such user"}, 404
+    else:
+        return {
+            "email": u.email,
+            "display_name": u.display_name,
+            "biography": u.biography
+        }

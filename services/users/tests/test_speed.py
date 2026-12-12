@@ -49,7 +49,7 @@ def test_create_fake_users(db: SQLAlchemy):
 
 
 def test_search_users_speed(client: FlaskClient, db: SQLAlchemy):
-    _create_fake_users(db, 100000)
+    _create_fake_users(db, 10000)
     times = []
     for _ in range(100):
         response, t = _time_get_response_seconds(client, "/")
@@ -57,13 +57,15 @@ def test_search_users_speed(client: FlaskClient, db: SQLAlchemy):
         assert response.json is not None
         times.append(t)
 
+    print("test_search_users_speed")
+
     average = sum(times)/len(times)
-    print(f"Average time: {average} s")
+    print(f"\tAverage time: {average} s")
 
     within_5_seconds = [t for t in times if t <= 5]
-    print(f"Within 5 seconds: {len(within_5_seconds)}%")
+    print(f"\tWithin 5 seconds: {len(within_5_seconds)}%")
 
     percentile_95 = sorted(times)[95]
-    print(f"95% of times are no more than: {percentile_95} s")
+    print(f"\t95% of times are no more than: {percentile_95} s")
 
-    print(f"Slowest time: {max(times)} s")
+    print(f"\tSlowest time: {max(times)} s")

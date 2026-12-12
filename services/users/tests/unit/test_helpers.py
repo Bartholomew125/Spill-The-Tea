@@ -3,7 +3,7 @@ from flask.testing import FlaskClient
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash
 
-from app import User, get_credentials, get_user
+from app import User, get_credentials, _get_user
 from tests.conftest import EMAIL, PASSWORD
 
 
@@ -28,7 +28,7 @@ def test_get_user(db: SQLAlchemy):
     db.session.add(user)
     db.session.commit()
 
-    actual_user = get_user(EMAIL)
+    actual_user = _get_user(EMAIL)
 
     assert actual_user is not None
     assert actual_user.email == user.email
