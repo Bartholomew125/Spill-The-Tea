@@ -8,6 +8,10 @@ from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+IMAGES_FOLDER = os.getenv("IMAGES_FOLDER")
+if not IMAGES_FOLDER:
+    raise ValueError("IMAGES_FOLDER variable is required")
+app.config["IMAGES_FOLDER"] = IMAGES_FOLDER
 
 
 class Base(DeclarativeBase): ...
