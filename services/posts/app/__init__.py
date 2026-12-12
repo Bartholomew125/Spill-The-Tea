@@ -43,6 +43,51 @@ def get_post(id):
     })
     return json, 200
 
+# Maybe it should be the http query method. But requests does not support it
+@app.route("/", methods=["GET"])
+def query_posts():
+    page = request.args.get("page")
+    per_page = request.args.get("per_page")
+    not_in = request.args.get("not_in")
+    like = request.args.get("like")
+
+    if page is None:
+        page = 0
+
+    if per_page is None:
+        per_page = 100
+
+    page = int(page)
+    per_page = int(per_page)
+
+    stmt = select(Post)
+
+    if not_in is not None:
+        not_in = not_in.split(",")
+        stmt = stmt.where(Post.id.not_in(not_in))
+
+    if like is not None:
+        stmt = stmt.where(Post.title.like(f"%{like}%")
+                        | Post.description.like(f"%{like}%"))
+
+    posts = db.session.execute(
+        stmt
+        .offset(page * per_page)
+        .limit(per_page)
+    ).scalars().all()
+
+    return jsonify([
+        {
+            "id": post.id,
+            "user_email": post.user_email,
+            "title": post.title,
+            "description": post.description,
+            "upvotes": post.upvotes,
+            "downvotes": post.downvotes
+        }
+        for post in posts
+    ]), 200
+
 @app.route("/create", methods=["POST"])
 def create_post():
     data = request.get_json()
