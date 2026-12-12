@@ -25,6 +25,10 @@ def test_feed_post_visitor(client: FlaskClient, mock: Mocker):
             }
         ]
     )
+    mock.get("http://images:5000/post/1",
+        status_code=200,
+        json=[1]
+    )
     # Act
     response = client.post("/feed")
     # Assert
@@ -49,6 +53,10 @@ def test_feed_post_user(logged_in_client: FlaskClient, mock: Mocker):
                 "upvotes": 69
             }
         ]
+    )
+    mock.get("http://images:5000/post/2",
+        status_code=200,
+        json=[1]
     )
     # Act
     response = logged_in_client.post("/feed")

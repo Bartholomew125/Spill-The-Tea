@@ -20,7 +20,7 @@
     {% else %}
         {% for res in results %}
         <li>
-            <img src="{{ res["image_path"] }}">
+            <img src="{{ res["image_paths"][0] }}">
             <h1>{{ res["title"] }}</h1>
             <h2>{{ res["creator"] }}</h2>
             <p>{{ res["description"] }}</p>

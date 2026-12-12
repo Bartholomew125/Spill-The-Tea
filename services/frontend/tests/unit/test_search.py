@@ -1,6 +1,8 @@
 from flask.testing import FlaskClient
 from requests_mock import Mocker
 
+from tests.conftest import EMAIL
+
 
 def test_search_get(client: FlaskClient):
     response = client.get("/search")
@@ -10,8 +12,8 @@ def test_search_get(client: FlaskClient):
 
 def test_search_post_users(client: FlaskClient, mock: Mocker):
     # Arrange
-    query = "bob"
-    mock.get(f"http://search:5000/users?query={query}",
+    like = "bob"
+    mock.get(f"http://search:5000/users?like={like}",
         status_code=200,
         json=[
             {
@@ -22,7 +24,7 @@ def test_search_post_users(client: FlaskClient, mock: Mocker):
     )
     # Act
     response = client.post("/search", data={
-        "search_bar": query,
+        "search_bar": like,
         "type_select": "users"
     })
     # Assert
@@ -33,20 +35,29 @@ def test_search_post_users(client: FlaskClient, mock: Mocker):
 
 def test_search_post_posts(client: FlaskClient, mock: Mocker):
     # Arrange
-    query = "earl grey"
-    mock.get(f"http://search:5000/posts?query={query}",
+    like = "earl grey"
+    mock.get(f"http://search:5000/posts?like={like}",
         status_code=200,
         json=[
             {
-                "image_path": "unknown",
+                "id": 1,
+                "user_email": EMAIL,
                 "title": "Earl Grey",
-                "description": "Good and grey"
+                "description": "Good and grey",
+                "upvotes": 0,
+                "downvotes": 0
             }
         ]
     )
+
+    mock.get(f"http://images:5000/post/1",
+        status_code=200,
+        json=[1,2]
+    )
+
     # Act
     response = client.post("/search", data={
-        "search_bar": query,
+        "search_bar": like,
         "type_select": "posts"
     })
     # Assert
