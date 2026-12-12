@@ -32,10 +32,10 @@ with app.app_context():
     db.create_all()
 
 
-@app.route("/feed/<user>")
+@app.route("/<user>")
 def feed(user: str):
     page = request.args.get("page")
-    page = page if page else 1
+    page = page if page else 0
 
     if user == "null":
         response = requests.get(f"http://posts:5000?page={page}&per_page=1")
@@ -46,9 +46,13 @@ def feed(user: str):
             select(UserSeenPost.post_id)
             .where(UserSeenPost.user_email == user)
         ).scalars().all()
-        seen_ids = tuple(seen_ids)
 
-        response = requests.get(f"http://posts:5000?page={page}&per_page=1&filter=id not in {seen_ids}")
+        response = requests.get(
+            f"http://posts:5000"
+          + f"?page={page}"
+          +  "&per_page=1"
+          +  "&not_in=" + ",".join(map(str, seen_ids))
+        )
 
         result: list[dict[str, Any]] = response.json()
         random.shuffle(result)
