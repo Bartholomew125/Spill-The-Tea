@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, request, jsonify, url_for
+from flask import Flask, request, jsonify, send_from_directory, url_for
 from sqlalchemy import String, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from flask_sqlalchemy import SQLAlchemy
@@ -28,26 +28,36 @@ class PostImage(db.Model):
 with app.app_context():
     db.create_all()
 
-@app.route("/<int:id>")
-def get_images(id):
+@app.route("/post/<int:post_id>")
+def get_images(post_id):
 
     images = db.session.execute(
-            select(PostImage.image_path)
-            .where(PostImage.post_id == id)
-        ).scalars().all()
+        select(PostImage.id)
+        .where(PostImage.post_id == post_id)
+    ).scalars().all()
+
+    return jsonify(images), 200
+
+
+@app.route("/<int:id>", methods=["GET"])
+def get_image(id):
+    image = db.session.execute(
+        select(PostImage)
+        .where(PostImage.id == id)
+    ).scalar_one_or_none()
     
-    images = [
-        url_for("image", image_path=image_path)
-        for image_path in images
-    ]
+    if image is None:
+        return {"error": "Image not found"}, 404
+    
+    return send_from_directory(app.config["IMAGES_FOLDER"], image.image_path)
 
-    return jsonify({"images": images}), 200
 
-@app.route("/upload", methods=["POST"])
+@app.route("/", methods=["POST"])
 def upload():
     images = request.files.getlist("images")
     user_email = request.form["user_email"]
     post_id = int(request.form["post_id"])
+
 
     for i, image in enumerate(images, start=1):
         assert image.filename is not None
@@ -64,4 +74,4 @@ def upload():
         db.session.add(new_image)
 
     db.session.commit()
-    return jsonify({"message": "Images uploaded"}), 201
+    return jsonify({"success": "Images uploaded"}), 201
