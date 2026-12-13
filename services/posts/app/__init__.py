@@ -19,7 +19,7 @@ class Post(db.Model):
     __tablename__ = "posts"
 
     id:          Mapped[int] = mapped_column(primary_key=True)
-    user_email:     Mapped[str] = mapped_column(String(32))
+    user_email:  Mapped[str] = mapped_column(String(32))
     title:       Mapped[str] = mapped_column(String(32))
     description: Mapped[str] = mapped_column(String(1024))
     upvotes:     Mapped[int] = mapped_column(default=0)
@@ -67,14 +67,18 @@ def query_posts():
         stmt = stmt.where(Post.id.not_in(not_in))
 
     if like is not None:
-        stmt = stmt.where(Post.title.like(f"%{like}%")
-                        | Post.description.like(f"%{like}%"))
+        stmt = stmt.where(
+            Post.title.like(f"%{like}%")
+          | Post.description.like(f"%{like}%")
+        )
 
     posts = db.session.execute(
         stmt
         .offset(page * per_page)
         .limit(per_page)
     ).scalars().all()
+
+    status_code = 200 if len(posts) > 0 else 204
 
     return jsonify([
         {
@@ -86,7 +90,7 @@ def query_posts():
             "downvotes": post.downvotes
         }
         for post in posts
-    ]), 200
+    ]), status_code
 
 @app.route("/create", methods=["POST"])
 def create_post():
