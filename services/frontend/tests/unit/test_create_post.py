@@ -1,7 +1,7 @@
 from flask.testing import FlaskClient
 from requests_mock import Mocker
 
-from tests.conftest import EMAIL, PASSWORD, TEST_IMAGES
+from tests.conftest import EMAIL, TEST_IMAGES
 
 
 def test_create_post_user_get(logged_in_client: FlaskClient):
@@ -44,3 +44,4 @@ def test_create_post_user_post(logged_in_client: FlaskClient, mock: Mocker):
         )
 
     assert response.status_code == 302 # Found (redirect)
+    assert response.headers.get("Location") == "/post/1"
