@@ -1,6 +1,8 @@
 # https://flask.palletsprojects.com/en/stable/testing/
 # https://sqlite.org/inmemorydb.html
 # Use DATABASE_URL="sqlite:///:memory:" DATA_URL="./data" python -m pytest
+from pathlib import Path
+
 from flask import Flask
 from flask.testing import FlaskClient
 from requests_mock import Mocker
@@ -10,7 +12,7 @@ import pytest
 
 EMAIL = "test@gmail.com"
 PASSWORD = "123456789010"
-
+TEST_IMAGES = Path(__file__).parent / "test_images"
 
 @pytest.fixture
 def app():
