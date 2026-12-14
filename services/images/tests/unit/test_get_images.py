@@ -1,18 +1,17 @@
-
+from conftest import POST_ID, IMAGE_PATH_1, IMAGE_PATH_2
 from flask.testing import FlaskClient
 from flask_sqlalchemy import SQLAlchemy
-
 from app import PostImage
 
 
 def test_get_images_valid(db: SQLAlchemy, client: FlaskClient):
     image1 = PostImage()
-    image1.post_id = 1
-    image1.image_path = "test@gmail.com/1/1"
+    image1.post_id = POST_ID
+    image1.image_path = IMAGE_PATH_1
 
     image2 = PostImage()
-    image2.post_id = 1
-    image2.image_path = "test@gmail.com/1/2"
+    image2.post_id = POST_ID
+    image2.image_path = IMAGE_PATH_2
 
     db.session.add_all([image1, image2])
     db.session.commit()

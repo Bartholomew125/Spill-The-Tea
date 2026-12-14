@@ -1,27 +1,28 @@
-from pathlib import Path
-
+from conftest import TEST_IMAGE_1, TEST_IMAGE_2, POST_ID, EMAIL
 from flask.testing import FlaskClient
 from flask_sqlalchemy import SQLAlchemy
-
 from app import PostImage
 
 
-TEST_IMAGES = Path(__file__).parent / "test_images"
-
-EMAIL = "test@gmail.com"
-POST_ID = 1
-
 
 def test_upload_valid(db: SQLAlchemy, client: FlaskClient, tmp_path):
-    image1 = TEST_IMAGES / "test1.png"
-    image2 = TEST_IMAGES / "test2.png"
+    image1 = TEST_IMAGE_1
+    image2 = TEST_IMAGE_2
 
     with open(image1, "rb") as f1, open(image2, "rb") as f2:
-        response = client.post("/", data={
-            "user_email": "test@gmail.com",
-            "post_id": str(POST_ID),
-            "images": [(f1, "test1.png"), (f2, "test2.png")],
-        })
+        response = client.post(
+            "/",
+            data={
+                "user_email": EMAIL,
+                "post_id": str(POST_ID),
+                "images": [
+                    # The tuples (file_name, fd, type  simulate real multipart data)
+                    ("test1.png", f1, "image/png"),
+                    ("test2.png", f2, "image/png"),
+                ],
+            },
+            content_type="multipart/form-data",
+        )
 
     assert response.status_code == 201
     assert response.json is not None
