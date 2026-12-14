@@ -1,4 +1,4 @@
-from conftest import TEST_IMAGES, POST_ID, IMAGE_PATH_1
+from conftest import TEST_IMAGE_1, POST_ID, IMAGE_PATH_1
 from flask.testing import FlaskClient
 from flask_sqlalchemy import SQLAlchemy
 from app import PostImage
@@ -14,7 +14,7 @@ def test_get_image_valid(db: SQLAlchemy, client: FlaskClient, tmp_path):
     db.session.add(image)
     db.session.commit()
 
-    source = TEST_IMAGES / "test1.png"    
+    source = TEST_IMAGE_1 
     destination = tmp_path / IMAGE_PATH_1
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(source, destination)
