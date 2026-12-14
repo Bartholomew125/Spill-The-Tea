@@ -125,7 +125,6 @@ def create_post():
     
     form = PostForm(CombinedMultiDict([request.form, request.files]))
     title = "Create post"
-    supported_formats = ["jpg", "jpeg", "png", "webp"]
 
     if request.method == "POST" and form.validate():
         images = request.files.getlist(form.images.name)
@@ -141,7 +140,7 @@ def create_post():
             "post_description": form.description.data,
             "user_email" : user_email
         })
-        post_id = post_response.json()["post_id"]
+        post_id = post_response.json()["id"]
         image_response = requests.post("http://images:5000", data={
             "user_email": user_email,
             "post_id": post_id

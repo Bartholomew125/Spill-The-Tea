@@ -96,20 +96,23 @@ def query_posts():
 def create_post():
     data = request.get_json()
 
-    post_title = data["post_title"]
-    post_description = data["post_description"]
+    title = data["title"]
+    description = data["description"]
     user_email = data["user_email"]
 
     new_post = Post()
     new_post.user_email = user_email
-    new_post.title = post_title
-    new_post.description = post_description
+    new_post.title = title
+    new_post.description = description
 
     db.session.add(new_post)
     db.session.commit()
 
     json = jsonify({
-        "post_id": new_post.id,
+        "id": new_post.id,
+        "user_email": user_email,
+        "title": title,
+        "description": description
     })
 
     return json, 201
