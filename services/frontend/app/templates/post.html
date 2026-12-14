@@ -20,7 +20,7 @@
             <p>{{ post["description"] }}</p>
 
             <div class="post_upvotes">
-                <span id="upvote_number">{{ post.upvotes }}</span>
+                <span id="upvote_number">{{ post["upvotes"] }}</span>
 
                 <form method="post" action="/post/{{ post["id"] }}/upvote">
                     {{ form.submit(id="upvote_button") }}

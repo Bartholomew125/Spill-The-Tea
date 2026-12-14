@@ -242,6 +242,11 @@ def get_post(id: int):
 
     post["creator"] = creator
 
+    voting_response = requests.get(f"http://voting:5000/post/{post['id']}")
+    voting = voting_response.json()
+
+    post["upvotes"] = voting["upvotes"]
+
     images = get_image_paths(post["id"])
 
     return render_template("post.html", post=post, images=images, form=form)
@@ -301,7 +306,7 @@ def delete_account():
 def upvote(post_id):
     email = session.get("user_email")
 
-    response = requests.post("http://posts:5000/voting", json = {
+    response = requests.post("http://voting:5000", json = {
         "user_email": email,
         "post_id": post_id
     })
