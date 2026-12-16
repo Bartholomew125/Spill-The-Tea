@@ -36,10 +36,12 @@ with app.app_context():
 def feed(user: str):
     page = request.args.get("page")
     page = page if page else 0
+    result = []
 
     if user == "null":
         response = requests.get(f"http://posts:5000?page={page}&per_page=1")
-        result = response.json()
+        if response.ok:
+            result = response.json()
 
     else:
         seen_ids = db.session.execute(
@@ -54,7 +56,9 @@ def feed(user: str):
           +  "&not_in=" + ",".join(map(str, seen_ids))
         )
 
-        result: list[dict[str, Any]] = response.json()
+        if response.ok:
+            result: list[dict[str, Any]] = response.json()
+
         random.shuffle(result)
 
         new_ids: list[int] = [post["id"] for post in result]
