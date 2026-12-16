@@ -23,7 +23,7 @@
             <img src="{{ res["image_paths"][0] }}">
             <h1>{{ res["title"] }}</h1>
             <h2>{{ res["creator"] }}</h2>
-            <p>{{ res["description"] }}</p>
+            <p>{{ res["description"][:100] }}</p>
         </li>    
         {% endfor %}
     {% endif %}

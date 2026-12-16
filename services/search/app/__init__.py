@@ -5,6 +5,10 @@ app = Flask(__name__)
 
 @app.route("/<select_type>")
 def search(select_type: str):
+    """
+    Processes the search request provided by the front end, and forwards
+    to the responsible microservice.
+    """
     like = request.args.get("like")
     assert like is not None
 

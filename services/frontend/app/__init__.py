@@ -192,7 +192,8 @@ def login():
     """
     Allows users to log in using their email and password. The corresponding
     account is retrieved using the email, and the entered password is run
-    against the stored password hash.
+    against the stored password hash. If the remember me is set a permenant
+    cookie with life time = 30 is set.
     """
     form = LoginForm(request.form)
     title = "Login"
@@ -319,15 +320,20 @@ def upvote(post_id):
     return redirect(f"/post/{post_id}?has_voted=1")
 
 
-# Proxy for the images service, such that it is only the frontend that is
-# exposed to the client
 @app.route("/serve_image/<int:id>")
 def serve_image(id):
+    """
+    Proxy for the images service, such that it is only the frontend that is
+    exposed to the client.
+    """
     response = requests.get(f"http://images:5000/{id}")
     return response.content, response.status_code
 
 
 def get_image_paths(post_id: int) -> list[str]:
+    """
+    Returns the paths to a posts images specified by the id.
+    """
     response = requests.get(f"http://images:5000/post/{post_id}")
     image_ids = response.json()
     return [

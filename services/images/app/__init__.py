@@ -30,7 +30,9 @@ with app.app_context():
 
 @app.route("/post/<int:post_id>")
 def get_images(post_id):
-
+    """
+    Packs the images of a post and returns response with files
+    """
     images = db.session.execute(
         select(PostImage.id)
         .where(PostImage.post_id == post_id)
@@ -41,6 +43,9 @@ def get_images(post_id):
 
 @app.route("/<int:id>", methods=["GET"])
 def get_image(id):
+    """
+    Returns a response of image located with the id of the image
+    """
     image = db.session.execute(
         select(PostImage)
         .where(PostImage.id == id)
@@ -54,6 +59,9 @@ def get_image(id):
 
 @app.route("/", methods=["POST"])
 def upload():
+    """
+    Uploads images associated with creation of a post
+    """
     images = request.files.getlist("images")
     user_email = request.form["user_email"]
     post_id = int(request.form["post_id"])
