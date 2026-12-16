@@ -138,8 +138,8 @@ def create_post():
         assert len(images)
 
         post_response = requests.post("http://posts:5000/create", json={
-            "post_title": form.title.data,
-            "post_description": form.description.data,
+            "title": form.title.data,
+            "description": form.description.data,
             "user_email" : user_email
         })
         post_id = post_response.json()["id"]
@@ -217,7 +217,11 @@ def login():
 
             return redirect("/")
 
-        errors.append(response.json().get("error"))
+        elif response.status_code == 429:
+            errors.append("Too Many Requests")
+        
+        else:
+            errors.append(response.json().get("error"))
 
     return render_template("login.html", form=form, title=title, errors=errors)
 

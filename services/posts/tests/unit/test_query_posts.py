@@ -86,8 +86,9 @@ def test_page(db: SQLAlchemy, client: FlaskClient):
 
     response = client.get("/?page=1")
 
-    assert response.status_code == 204
-    assert response.text == ""
+    assert response.status_code == 200
+    assert response.json is not None
+    assert response.json == []
 
 def test_page_and_per_page(db: SQLAlchemy, client: FlaskClient):
     _setup_fake_posts(db)

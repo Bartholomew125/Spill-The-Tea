@@ -78,8 +78,6 @@ def query_posts():
         .limit(per_page)
     ).scalars().all()
 
-    status_code = 200 if len(posts) > 0 else 204
-
     return jsonify([
         {
             "id": post.id,
@@ -90,15 +88,21 @@ def query_posts():
             "downvotes": post.downvotes
         }
         for post in posts
-    ]), status_code
+    ]), 200
 
 @app.route("/create", methods=["POST"])
 def create_post():
     data = request.get_json()
 
-    title = data["title"]
-    description = data["description"]
-    user_email = data["user_email"]
+    title = data.get("title")
+    if title is None:
+        return jsonify({"error": "'title' is required"}), 400
+    description = data.get("description")
+    if description is None:
+        return jsonify({"error": "'description' is required"}), 400
+    user_email = data.get("user_email")
+    if user_email is None:
+        return jsonify({"error": "'user_email' is required"}), 400
 
     new_post = Post()
     new_post.user_email = user_email
