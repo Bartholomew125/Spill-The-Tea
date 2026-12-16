@@ -36,6 +36,9 @@ with app.app_context():
 
 @app.route("/post/<int:post_id>", methods=["GET"])
 def get_post_votes(post_id: int):
+    """
+    Returns response with number of votes
+    """
     voting = db.session.get(PostVotes, post_id)
     if voting is None:
         return jsonify({
@@ -47,6 +50,9 @@ def get_post_votes(post_id: int):
         }), 200
 
 def _if_not_exists_create_post_votes(post_id: int):
+    """
+    Helper to create entry for post's vote if not existing
+    """
     voting = db.session.get(PostVotes, post_id)
     if voting is None:
         voting = PostVotes()
@@ -55,6 +61,9 @@ def _if_not_exists_create_post_votes(post_id: int):
 
 @app.route("/post/<int:post_id>", methods=["POST"])
 def post_vote(post_id: int):
+    """
+    Increments a post and returns success or error
+    """
     data = request.get_json()
     assert data is not None
 

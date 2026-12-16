@@ -34,6 +34,9 @@ with app.app_context():
 
 @app.route("/<user>")
 def feed(user: str):
+    """
+    Packs the posts of feeds and returns reponse to frontend
+    """
     page = request.args.get("page")
     page = page if page else 0
     result = []

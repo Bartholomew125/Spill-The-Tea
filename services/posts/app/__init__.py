@@ -28,6 +28,9 @@ with app.app_context():
 
 @app.route("/<int:id>")
 def get_post(id):
+    """
+    Returns specific post from id of post
+    """
     post = db.session.get(Post, id)
     if not post:
         return {"error": "Post not found"}, 404
@@ -42,6 +45,9 @@ def get_post(id):
 # Maybe it should be the http query method. But requests does not support it
 @app.route("/", methods=["GET"])
 def query_posts():
+    """
+    Packs posts based on different parameters in request
+    """
     page = request.args.get("page")
     per_page = request.args.get("per_page")
     not_in = request.args.get("not_in")
@@ -86,6 +92,9 @@ def query_posts():
 
 @app.route("/create", methods=["POST"])
 def create_post():
+    """
+    Adds a new post to database and validates data send from front-end
+    """
     data = request.get_json()
 
     title = data.get("title")
