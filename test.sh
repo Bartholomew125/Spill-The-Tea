@@ -3,7 +3,7 @@ cd services
 for service in *; do
     (
         cd "$service" &&
-        DATABASE_URL="sqlite:///:memory:" DATA_URL="./data" python -m pytest -rP
+        DATABASE_URL="sqlite:///:memory:" IMAGES_FOLDER="/data/post_images" python -m pytest -rP
     ) || fail=1
 done
 cd ..
