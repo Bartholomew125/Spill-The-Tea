@@ -23,7 +23,7 @@
             <img src="{{ image_path }}">
             <h1>{{ title }}</h1>
             <h2>{{ creator }}</h2>
-            <p>{{ description }}</p>
+            <p>{{ description[:100] }}</p>
         </li>    
         {% endfor %}
     {% endif %}
