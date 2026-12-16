@@ -25,8 +25,6 @@ def test_empty(db: SQLAlchemy, client: FlaskClient):
         "user_email": "user51@gmail.com",
         "title": "title51",
         "description": "description51",
-        "upvotes": 0,
-        "downvotes": 0
     }
 
 def test_like(db: SQLAlchemy, client: FlaskClient):
@@ -43,8 +41,6 @@ def test_like(db: SQLAlchemy, client: FlaskClient):
         "user_email": "user35@gmail.com",
         "title": "title35",
         "description": "description35",
-        "upvotes": 0,
-        "downvotes": 0
     }
 
 def test_not_in(db: SQLAlchemy, client: FlaskClient):
@@ -60,8 +56,6 @@ def test_not_in(db: SQLAlchemy, client: FlaskClient):
         "user_email": "user11@gmail.com",
         "title": "title11",
         "description": "description11",
-        "upvotes": 0,
-        "downvotes": 0
     }
 
 def test_per_page(db: SQLAlchemy, client: FlaskClient):
@@ -77,8 +71,6 @@ def test_per_page(db: SQLAlchemy, client: FlaskClient):
         "user_email": "user17@gmail.com",
         "title": "title17",
         "description": "description17",
-        "upvotes": 0,
-        "downvotes": 0
     }
 
 def test_page(db: SQLAlchemy, client: FlaskClient):
@@ -103,8 +95,6 @@ def test_page_and_per_page(db: SQLAlchemy, client: FlaskClient):
         "user_email": "user24@gmail.com",
         "title": "title24",
         "description": "description24",
-        "upvotes": 0,
-        "downvotes": 0
     }
 
 def test_all(db: SQLAlchemy, client: FlaskClient):
@@ -123,6 +113,4 @@ def test_all(db: SQLAlchemy, client: FlaskClient):
         "user_email": "user76@gmail.com",
         "title": "title76",
         "description": "description76",
-        "upvotes": 0,
-        "downvotes": 0
     }

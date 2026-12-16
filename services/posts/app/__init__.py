@@ -22,8 +22,6 @@ class Post(db.Model):
     user_email:  Mapped[str] = mapped_column(String(32))
     title:       Mapped[str] = mapped_column(String(32))
     description: Mapped[str] = mapped_column(String(1024))
-    upvotes:     Mapped[int] = mapped_column(default=0)
-    downvotes:   Mapped[int] = mapped_column(default=0)
 
 with app.app_context():
     db.create_all()
@@ -38,8 +36,6 @@ def get_post(id):
         "user_email": post.user_email,
         "title": post.title,
         "description": post.description,
-        "upvotes": post.upvotes,
-        "downvotes": post.downvotes
     })
     return json, 200
 
@@ -84,8 +80,6 @@ def query_posts():
             "user_email": post.user_email,
             "title": post.title,
             "description": post.description,
-            "upvotes": post.upvotes,
-            "downvotes": post.downvotes
         }
         for post in posts
     ]), 200
@@ -120,20 +114,3 @@ def create_post():
     })
 
     return json, 201
-
-@app.route("/voting", methods=["POST"])
-def upvote():
-    data = request.get_json()
-    response = requests.post("http://voting:5000/upvote", json=data)
-
-    post_id = data["post_id"]
-
-    if response.status_code == 201:
-        db.session.execute(
-            update(Post)
-            .where(Post.id == post_id)
-            .values(upvotes=Post.upvotes + 1)
-        )
-        db.session.commit()
-    
-    return jsonify(response.json()), response.status_code

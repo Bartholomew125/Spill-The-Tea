@@ -312,15 +312,11 @@ def delete_account():
 def upvote(post_id):
     email = session.get("user_email")
 
-    response = requests.post("http://voting:5000", json = {
+    response = requests.post(f"http://voting:5000/post/{post_id}", json = {
         "user_email": email,
-        "post_id": post_id
     })
 
-    if response.ok:
-        return redirect(f"/post/{post_id}?has_voted=1")
-    
-    return response
+    return redirect(f"/post/{post_id}?has_voted=1")
 
 
 # Proxy for the images service, such that it is only the frontend that is
