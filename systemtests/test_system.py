@@ -24,7 +24,7 @@ def test_login():
 
 def test_login_speed():
     times = []
-    for _ in range(5):
+    for _ in range(10):
         t0 = time.time()
         test_login()
         t1 = time.time()
@@ -121,7 +121,11 @@ def test_user_upvote_once():
     user.login()
     user.upload("My Post", "", IMAGE1)
 
+    response = user.get(URL+"/post/1")
+    upvotes = int(response.text.split("id=\"upvote_number\">")[1].split("<")[0])
+    assert f">{upvotes}<" in response.text
     response = user.post(URL+"/post/1/upvote")
-    assert ">1<" in response.text
+    assert f">{upvotes+1}<" in response.text
     response = user.post(URL+"/post/1/upvote")
-    assert ">1<" in response.text
+    assert f">{upvotes+2}<" not in response.text
+    assert f">{upvotes+1}<" in response.text
