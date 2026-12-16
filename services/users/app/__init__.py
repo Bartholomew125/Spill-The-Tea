@@ -37,6 +37,9 @@ with app.app_context():
 
 
 def get_credentials():
+    """
+    Extracts the credentials: email and password from the request.
+    """
     data = request.get_json()
 
     email = data.get("email")
@@ -46,6 +49,9 @@ def get_credentials():
 
 
 def _get_user(email):
+    """
+    Returns a user object with the given email.
+    """
     return db.session.execute(
         select(User).where(User.email == email)
     ).scalar_one_or_none()
@@ -53,6 +59,11 @@ def _get_user(email):
 
 @app.route("/", methods=["POST"])
 def register():
+    """
+    Processes registration requests.
+    Emails are not allowed to be reused. Upon a successful request, a user
+    object is saved to the DB with some default values.
+    """
     email, password = get_credentials()
 
     if not email or not password:
@@ -90,6 +101,9 @@ def register():
 @app.route("/", methods=["PUT"]) # Because loggin in is idempotent
 @limiter.limit("10 per minute")
 def login():
+    """
+    Processes login requests. Session management is done by, server requesting.
+    """
     email, password = get_credentials()
 
     if email is None or password is None :
@@ -105,6 +119,9 @@ def login():
 
 @app.route("/", methods=["DELETE"])
 def delete():
+    """
+    Processes and deletes a user object from the DB.
+    """
     email, password = get_credentials()
 
     if email is None or password is None:
@@ -119,14 +136,15 @@ def delete():
     db.session.delete(user)
     db.session.commit()
 
-    #TODO: After delete we can send a request to the post microservie
-    # This way we can also delete all posts created by this user
-
     return jsonify({"success": "User was successfully deleted"}), 200
 
 
 @app.route("/", methods=["GET"])
 def get_users():
+    """
+    Returns tuples of (display_name, biography) for users
+    matched to the query.
+    """
     query = request.args.get("query")
     query = query if query else ""
     
@@ -148,6 +166,9 @@ def get_users():
 
 @app.route("/<user>")
 def get_user(user: str):
+    """
+    Returns a tuple of (email, display_name, biography)
+    """
     u = _get_user(user)
     if u is None:
         return {"error": "No such user"}, 404
