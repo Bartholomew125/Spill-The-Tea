@@ -4,7 +4,7 @@ from requests_mock import Mocker
 from tests.conftest import EMAIL
 
 def test_upvote_user(logged_in_client: FlaskClient, mock: Mocker):
-    mock.post("http://voting:5000",status_code=201)
+    mock.post("http://voting:5000/post/1",status_code=201)
     mock.get("http://posts:5000/1", status_code=200, json={
         "id": 1,
         "title": "title",
@@ -16,7 +16,6 @@ def test_upvote_user(logged_in_client: FlaskClient, mock: Mocker):
     })
     mock.get("http://images:5000/post/1", status_code=200, json=[1,2])
     mock.get("http://voting:5000/post/1", status_code=200, json={
-        "id": 1,
         "upvotes": 1
     })
 
