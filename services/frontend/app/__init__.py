@@ -19,9 +19,11 @@ app = Flask(__name__)
 
 app.config["SECRET_KEY"] = "Super Secret"
 
+SECURE_COOKIE = os.getenv("SESSION_COOKIE_SECURE", "true") == "true"
+
 # Session cookie parameters and security
 # The first 3 are from slides
-app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_SECURE'] = SECURE_COOKIE
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Strict' # CSRF mitigation
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
