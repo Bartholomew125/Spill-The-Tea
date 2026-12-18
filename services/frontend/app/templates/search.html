@@ -1,0 +1,32 @@
+{% extends 'base_form.html' %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/styles/pages/search.css">
+{% endblock head %}
+
+{% block body %}
+    <form method="post">
+        {{ form.search_bar }}
+        {{ form.type_select }}
+    </form>
+    <ol id="search_results">
+    {% if search_users %}
+        {% for res in results %}
+        <li>
+            <h1>{{ res["display_name"] }}</h1>
+            <p>{{ res["biography"] }}</p>
+        </li>    
+        {% endfor %}
+    {% else %}
+        {% for res in results %}
+        <li>
+            <img src="{{ res["image_paths"][0] }}">
+            <h1>{{ res["title"] }}</h1>
+            <h2>{{ res["creator"] }}</h2>
+            <p>{{ res["description"][:100] }}</p>
+        </li>    
+        {% endfor %}
+    {% endif %}
+    </ol>
+{% endblock body %}
+
