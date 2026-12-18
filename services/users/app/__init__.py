@@ -13,10 +13,17 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 
+rate_limit = os.getenv("RATE_LIMITING")
+if rate_limit is None:
+    rate_limit = True
+else:
+    rate_limit = False
+
 limiter = Limiter(
     get_remote_address,
     app=app,
-    storage_uri="memory://"
+    storage_uri="memory://",
+    enabled=rate_limit
 )
 
 class Base(DeclarativeBase): ...

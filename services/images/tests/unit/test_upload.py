@@ -4,7 +4,6 @@ from flask_sqlalchemy import SQLAlchemy
 from app import PostImage
 
 
-
 def test_upload_valid(db: SQLAlchemy, client: FlaskClient, tmp_path):
     image1 = TEST_IMAGE_1
     image2 = TEST_IMAGE_2
@@ -17,8 +16,8 @@ def test_upload_valid(db: SQLAlchemy, client: FlaskClient, tmp_path):
                 "post_id": str(POST_ID),
                 "images": [
                     # The tuples (file_name, fd, type  simulate real multipart data)
-                    ("test1.png", f1, "image/png"),
-                    ("test2.png", f2, "image/png"),
+                    (f1, "test1.png", "image/png"),
+                    (f2, "test2.png", "image/png"),
                 ],
             },
             content_type="multipart/form-data",

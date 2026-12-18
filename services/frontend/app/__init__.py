@@ -320,7 +320,6 @@ def upvote(post_id):
     return redirect(f"/post/{post_id}?has_voted=1")
 
 
-
 @app.route("/serve_image/<int:id>")
 def serve_image(id):
     """
